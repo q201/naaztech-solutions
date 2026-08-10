@@ -534,7 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <td><span class="badge-cat">${escapeHtml(p.categoryLabel || p.category)}</span></td>
         <td>★ ${p.rating || '4.8'}</td>
         <td>${p.clients || 0}</td>
-        <td>${escapeHtml(p.pricing?.[0]?.price || '₹3,999/mo')}</td>
+        <td>${escapeHtml(p.pricing?.[0]?.price || 'Custom Quote')}</td>
         <td>${p.featured ? '<span class="status-badge status-completed">Featured</span>' : '<span class="status-badge status-cancelled">Standard</span>'}</td>
         <td>
           <div class="action-btns">
@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('pm-description').value = '';
     document.getElementById('pm-rating').value = '4.8';
     document.getElementById('pm-clients').value = '25';
-    document.getElementById('pm-price').value = '₹3,999/mo';
+    document.getElementById('pm-price').value = 'Custom Quote';
     document.getElementById('pm-tech').value = 'Node.js, Express, React';
     document.getElementById('pm-featured').checked = false;
 
@@ -599,7 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('pm-description').value = p.description || '';
         document.getElementById('pm-rating').value = p.rating || 4.8;
         document.getElementById('pm-clients').value = p.clients || 0;
-        document.getElementById('pm-price').value = p.pricing?.[0]?.price || '₹3,999/mo';
+        document.getElementById('pm-price').value = p.pricing?.[0]?.price || 'Custom Quote';
         document.getElementById('pm-tech').value = Array.isArray(p.tech) ? p.tech.join(', ') : '';
         document.getElementById('pm-featured').checked = Boolean(p.featured);
 

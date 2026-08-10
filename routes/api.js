@@ -147,8 +147,8 @@ router.post('/products', (req, res) => {
     features: ['24/7 Premium Support', 'Cloud Integration', 'Real-time Analytics'],
     tech: Array.isArray(tech) ? tech : (tech ? tech.split(',').map(s => s.trim()) : ['Node.js', 'React']),
     pricing: [
-      { tier: 'Starter', price: price || '₹3,999/mo', features: ['Core features', 'Standard support'] },
-      { tier: 'Enterprise', price: 'Custom', features: ['All features', 'Dedicated SLA'] }
+      { tier: 'Starter', price: price || 'Custom Quote', features: ['Core features', 'Standard support'] },
+      { tier: 'Enterprise', price: 'Custom Quote', features: ['All features', 'Dedicated SLA'] }
     ],
     rating: parseFloat(rating) || 4.8,
     clients: parseInt(clients, 10) || 10,

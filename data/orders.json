@@ -6,7 +6,7 @@
     "productId": "ai-rag-services",
     "productName": "Custom AI & RAG Pipeline Development",
     "plan": "Growth Solution",
-    "amount": "₹1,19,999",
+    "amount": "Custom Quote",
     "date": "2025-05-12",
     "status": "completed"
   },
@@ -17,7 +17,7 @@
     "productId": "cloud-devops-consulting",
     "productName": "Cloud Infrastructure & DevOps Services",
     "plan": "Cloud Migration",
-    "amount": "₹74,999",
+    "amount": "Based on Scope",
     "date": "2025-05-11",
     "status": "processing"
   },
@@ -28,7 +28,7 @@
     "productId": "ecommerce-solutions",
     "productName": "E-Commerce & Payment Gateway Integration",
     "plan": "Marketplace Pro",
-    "amount": "₹84,999",
+    "amount": "Custom Quote",
     "date": "2025-05-10",
     "status": "pending"
   },
@@ -39,7 +39,7 @@
     "productId": "custom-saas-engineering",
     "productName": "Enterprise SaaS & Software Development",
     "plan": "Complete SaaS",
-    "amount": "₹1,49,999",
+    "amount": "Enterprise Retainer",
     "date": "2025-05-09",
     "status": "completed"
   },
@@ -50,7 +50,7 @@
     "productId": "web-mobile-dev",
     "productName": "Full-Stack Web & Mobile App Development",
     "plan": "MVP Package",
-    "amount": "₹39,999",
+    "amount": "Custom Quote",
     "date": "2025-05-08",
     "status": "completed"
   },
@@ -61,7 +61,7 @@
     "productId": "edtech-lms-development",
     "productName": "LMS & EdTech Platform Development",
     "plan": "Pro LMS Platform",
-    "amount": "₹99,999",
+    "amount": "Based on Scope",
     "date": "2025-05-07",
     "status": "completed"
   }

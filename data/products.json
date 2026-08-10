@@ -16,9 +16,9 @@
     ],
     "tech": ["Python", "LangChain", "LlamaIndex", "Pinecone", "FastAPI", "PostgreSQL"],
     "pricing": [
-      { "tier": "Starter Project", "price": "₹49,999", "features": ["1 Custom AI Bot", "RAG Vector Indexing (10k docs)", "API Integration"] },
-      { "tier": "Growth Solution", "price": "₹1,19,999", "features": ["Multi-Agent RAG Pipeline", "Full Vector DB Setup", "Autonomous Workflows", "1 Month Support"] },
-      { "tier": "Enterprise Retainer", "price": "Custom", "features": ["Private LLM Fine-Tuning", "Dedicated AI Engineers", "Custom SLA & 24/7 Support"] }
+      { "tier": "Starter Project", "price": "Custom Quote", "features": ["1 Custom AI Bot", "RAG Vector Indexing", "API Integration"] },
+      { "tier": "Growth Solution", "price": "Based on Scope", "features": ["Multi-Agent RAG Pipeline", "Full Vector DB Setup", "Autonomous Workflows"] },
+      { "tier": "Enterprise Retainer", "price": "Contact Us", "features": ["Private LLM Fine-Tuning", "Dedicated AI Engineers", "24/7 SLA Support"] }
     ],
     "rating": 4.9,
     "clients": 140,
@@ -42,9 +42,9 @@
     ],
     "tech": ["React Native", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Firebase"],
     "pricing": [
-      { "tier": "MVP Package", "price": "₹39,999", "features": ["Web or Mobile App MVP", "Core Features", "UI/UX Design"] },
-      { "tier": "Full Product", "price": "₹89,999", "features": ["Cross-Platform Web & Mobile", "Advanced Admin Panel", "CI/CD Pipeline"] },
-      { "tier": "Enterprise Solution", "price": "Custom", "features": ["Dedicated Dev Team", "Custom Architecture", "SLA Maintenance"] }
+      { "tier": "MVP Package", "price": "Custom Quote", "features": ["Web or Mobile App MVP", "Core Features", "UI/UX Design"] },
+      { "tier": "Full Product", "price": "Based on Scope", "features": ["Cross-Platform Web & Mobile", "Advanced Admin Panel", "CI/CD Pipeline"] },
+      { "tier": "Enterprise Solution", "price": "Contact Us", "features": ["Dedicated Dev Team", "Custom Architecture", "SLA Maintenance"] }
     ],
     "rating": 4.8,
     "clients": 210,
@@ -68,9 +68,9 @@
     ],
     "tech": ["React", "Node.js", "PostgreSQL", "AWS CloudFront", "Redis"],
     "pricing": [
-      { "tier": "Academy Starter", "price": "₹45,999", "features": ["Single Academy Portal", "Course Builder & Quizzes", "Payment Setup"] },
-      { "tier": "Pro LMS Platform", "price": "₹99,999", "features": ["Multi-Tenant Support", "Live Virtual Classes", "Certificate Generator"] },
-      { "tier": "Enterprise Campus", "price": "Custom", "features": ["White-label System", "Dedicated Cloud Infra", "SLA Support"] }
+      { "tier": "Academy Starter", "price": "Custom Quote", "features": ["Single Academy Portal", "Course Builder & Quizzes", "Payment Setup"] },
+      { "tier": "Pro LMS Platform", "price": "Based on Scope", "features": ["Multi-Tenant Support", "Live Virtual Classes", "Certificate Generator"] },
+      { "tier": "Enterprise Campus", "price": "Contact Us", "features": ["White-label System", "Dedicated Cloud Infra", "SLA Support"] }
     ],
     "rating": 4.9,
     "clients": 95,
@@ -94,9 +94,9 @@
     ],
     "tech": ["React", "Node.js", "Python", "PostgreSQL", "Redis", "Docker"],
     "pricing": [
-      { "tier": "Modular Tool", "price": "₹59,999", "features": ["1 Custom Module (CRM/ERP)", "Admin Dashboard", "Basic Integrations"] },
-      { "tier": "Complete SaaS", "price": "₹1,49,999", "features": ["Full Enterprise Suite", "Multi-Tenant Architecture", "Analytics & RBAC"] },
-      { "tier": "Enterprise Retainer", "price": "Custom", "features": ["Dedicated Engineering Team", "Custom Features", "24/7 SLA"] }
+      { "tier": "Modular Tool", "price": "Custom Quote", "features": ["1 Custom Module (CRM/ERP)", "Admin Dashboard", "Basic Integrations"] },
+      { "tier": "Complete SaaS", "price": "Based on Scope", "features": ["Full Enterprise Suite", "Multi-Tenant Architecture", "Analytics & RBAC"] },
+      { "tier": "Enterprise Retainer", "price": "Contact Us", "features": ["Dedicated Engineering Team", "Custom Features", "24/7 SLA"] }
     ],
     "rating": 4.8,
     "clients": 165,
@@ -120,9 +120,9 @@
     ],
     "tech": ["AWS", "Google Cloud", "Docker", "Kubernetes", "Terraform", "Go"],
     "pricing": [
-      { "tier": "DevOps Setup", "price": "₹29,999", "features": ["CI/CD Pipeline Setup", "Dockerization", "Server Config"] },
-      { "tier": "Cloud Migration", "price": "₹74,999", "features": ["Full AWS/GCP Migration", "Kubernetes Cluster", "Security Audit"] },
-      { "tier": "Managed DevOps", "price": "Custom", "features": ["24/7 Infrastructure Support", "Cost Optimization", "SLA"] }
+      { "tier": "DevOps Setup", "price": "Custom Quote", "features": ["CI/CD Pipeline Setup", "Dockerization", "Server Config"] },
+      { "tier": "Cloud Migration", "price": "Based on Scope", "features": ["Full AWS/GCP Migration", "Kubernetes Cluster", "Security Audit"] },
+      { "tier": "Managed DevOps", "price": "Contact Us", "features": ["24/7 Infrastructure Support", "Cost Optimization", "SLA"] }
     ],
     "rating": 4.9,
     "clients": 180,
@@ -146,9 +146,9 @@
     ],
     "tech": ["Next.js", "Node.js", "MongoDB", "Razorpay", "Stripe API", "Redis"],
     "pricing": [
-      { "tier": "Storefront Starter", "price": "₹34,999", "features": ["Custom Storefront", "Payment Setup", "Admin Dashboard"] },
-      { "tier": "Marketplace Pro", "price": "₹84,999", "features": ["Multi-Vendor Portal", "AI Recommendations", "Mobile App"] },
-      { "tier": "Enterprise Retainer", "price": "Custom", "features": ["Dedicated Store Management", "Global Payments", "SLA Support"] }
+      { "tier": "Storefront Starter", "price": "Custom Quote", "features": ["Custom Storefront", "Payment Setup", "Admin Dashboard"] },
+      { "tier": "Marketplace Pro", "price": "Based on Scope", "features": ["Multi-Vendor Portal", "AI Recommendations", "Mobile App"] },
+      { "tier": "Enterprise Retainer", "price": "Contact Us", "features": ["Dedicated Store Management", "Global Payments", "SLA Support"] }
     ],
     "rating": 4.7,
     "clients": 230,
