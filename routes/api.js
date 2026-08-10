@@ -358,7 +358,9 @@ router.post('/contact', (req, res) => {
 
   const messages = readJson(MESSAGES_FILE, []);
   const now = new Date();
-  const dateStr = `${now.toISOString().split('T')[0]} ${now.toTimeString().split(' ')[0].substring(0, 5)}`;
+  const options = { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false };
+  const istDateParts = new Intl.DateTimeFormat('en-CA', options).format(now).replace(', ', ' ');
+  const dateStr = `${istDateParts} IST`;
 
   const newMsg = {
     id: `MSG-${Date.now().toString().slice(-4)}`,
