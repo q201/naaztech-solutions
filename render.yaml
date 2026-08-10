@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: syncwave-digital
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_EMAIL
+        value: admin@syncwave.io
+      - key: ADMIN_PASSWORD
+        value: admin123

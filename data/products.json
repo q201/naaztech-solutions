@@ -1,0 +1,314 @@
+[
+  {
+    "id": "nexaai-assistant",
+    "name": "NexaAI Assistant",
+    "tagline": "Enterprise-grade AI chatbot & automation platform",
+    "category": "ai-ml",
+    "categoryLabel": "AI / ML",
+    "description": "NexaAI Assistant is a powerful conversational AI platform that transforms how enterprises interact with data and customers. Built on advanced large language models, it automates workflows, answers complex queries, and integrates seamlessly with your existing systems.",
+    "features": [
+      "Natural language understanding across 40+ languages",
+      "Seamless CRM & ERP integrations",
+      "Custom knowledge base training",
+      "Real-time sentiment analysis",
+      "GDPR-compliant data handling",
+      "99.9% uptime SLA"
+    ],
+    "tech": ["Python", "Node.js", "TensorFlow", "Redis", "PostgreSQL"],
+    "pricing": [
+      { "tier": "Starter", "price": "₹3,999/mo", "features": ["5 bots", "10k messages/mo", "Basic integrations"] },
+      { "tier": "Business", "price": "₹11,999/mo", "features": ["Unlimited bots", "100k messages/mo", "All integrations", "Priority support"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited everything", "Dedicated infra", "SLA guarantee", "24/7 support"] }
+    ],
+    "rating": 4.9,
+    "clients": 320,
+    "image": "ai",
+    "featured": true
+  },
+  {
+    "id": "visioniq",
+    "name": "VisionIQ",
+    "tagline": "Computer vision analytics for real-world intelligence",
+    "category": "ai-ml",
+    "categoryLabel": "AI / ML",
+    "description": "VisionIQ brings the power of computer vision to businesses, enabling real-time object detection, facial recognition, and quality inspection through a simple API. Ideal for manufacturing, retail, and security industries.",
+    "features": [
+      "Real-time object & anomaly detection",
+      "Facial recognition & access control",
+      "Manufacturing quality inspection",
+      "Retail footfall & behaviour analytics",
+      "Edge & cloud deployment",
+      "Custom model training"
+    ],
+    "tech": ["Python", "OpenCV", "PyTorch", "FastAPI", "Docker"],
+    "pricing": [
+      { "tier": "Basic", "price": "₹7,999/mo", "features": ["1 camera stream", "5k inferences/mo", "REST API"] },
+      { "tier": "Pro", "price": "₹23,999/mo", "features": ["10 camera streams", "50k inferences/mo", "Custom models"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited streams", "Edge deployment", "Dedicated support"] }
+    ],
+    "rating": 4.8,
+    "clients": 185,
+    "image": "vision",
+    "featured": true
+  },
+  {
+    "id": "predictflow",
+    "name": "PredictFlow",
+    "tagline": "Predictive analytics & AI-powered forecasting engine",
+    "category": "ai-ml",
+    "categoryLabel": "AI / ML",
+    "description": "PredictFlow empowers businesses to forecast demand, detect fraud, and optimize supply chains using cutting-edge machine learning models — all without needing a data science team.",
+    "features": [
+      "Demand & sales forecasting",
+      "Fraud detection algorithms",
+      "Supply chain optimization",
+      "AutoML model builder",
+      "Interactive dashboards",
+      "CSV / API data ingestion"
+    ],
+    "tech": ["Python", "Scikit-learn", "Apache Kafka", "React", "PostgreSQL"],
+    "pricing": [
+      { "tier": "Starter", "price": "₹6,299/mo", "features": ["3 models", "Monthly forecasts", "Basic dashboards"] },
+      { "tier": "Growth", "price": "₹19,999/mo", "features": ["20 models", "Weekly forecasts", "Advanced analytics"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited models", "Real-time streams", "White-label"] }
+    ],
+    "rating": 4.7,
+    "clients": 210,
+    "image": "analytics",
+    "featured": false
+  },
+  {
+    "id": "appforge",
+    "name": "AppForge",
+    "tagline": "Cross-platform mobile & web app builder for teams",
+    "category": "mobile-web",
+    "categoryLabel": "Mobile & Web",
+    "description": "AppForge accelerates mobile and web application development with reusable components, team collaboration, and one-click deployment to iOS, Android, and the Web — all from a single codebase.",
+    "features": [
+      "Single codebase for iOS, Android & Web",
+      "200+ pre-built UI components",
+      "Real-time team collaboration",
+      "Automated CI/CD pipelines",
+      "App Store & Play Store deployment",
+      "Built-in analytics & crash reporting"
+    ],
+    "tech": ["React Native", "TypeScript", "Node.js", "Firebase", "GraphQL"],
+    "pricing": [
+      { "tier": "Solo", "price": "₹2,299/mo", "features": ["1 developer", "3 apps", "Community support"] },
+      { "tier": "Team", "price": "₹7,999/mo", "features": ["10 developers", "Unlimited apps", "Priority support"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited devs", "Private repo", "SLA"] }
+    ],
+    "rating": 4.8,
+    "clients": 450,
+    "image": "mobile",
+    "featured": true
+  },
+  {
+    "id": "webstudio-pro",
+    "name": "WebStudio Pro",
+    "tagline": "No-code website builder with professional-grade output",
+    "category": "mobile-web",
+    "categoryLabel": "Mobile & Web",
+    "description": "WebStudio Pro lets businesses create stunning, fully responsive websites without writing a single line of code. With AI-assisted design suggestions and seamless hosting, launching your online presence has never been faster.",
+    "features": [
+      "Drag-and-drop visual editor",
+      "AI-powered design suggestions",
+      "500+ professional templates",
+      "Built-in SEO tools",
+      "Custom domain & SSL included",
+      "E-commerce ready"
+    ],
+    "tech": ["Vue.js", "Node.js", "AWS S3", "CloudFront", "MongoDB"],
+    "pricing": [
+      { "tier": "Free", "price": "₹0/mo", "features": ["1 site", "SyncWave subdomain", "Basic templates"] },
+      { "tier": "Pro", "price": "₹1,499/mo", "features": ["5 sites", "Custom domain", "All templates", "SEO tools"] },
+      { "tier": "Business", "price": "₹4,699/mo", "features": ["Unlimited sites", "E-commerce", "Priority support"] }
+    ],
+    "rating": 4.6,
+    "clients": 1200,
+    "image": "web",
+    "featured": false
+  },
+  {
+    "id": "synccrm",
+    "name": "SyncCRM",
+    "tagline": "Intelligent CRM built for modern sales teams",
+    "category": "saas",
+    "categoryLabel": "SaaS",
+    "description": "SyncCRM is a next-generation customer relationship management platform with AI-powered lead scoring, automated follow-ups, and deep pipeline analytics — designed to help sales teams close deals faster.",
+    "features": [
+      "AI-powered lead scoring",
+      "Visual sales pipeline",
+      "Automated email sequences",
+      "Call & meeting logging",
+      "Advanced reporting & forecasting",
+      "Slack & Zapier integrations"
+    ],
+    "tech": ["React", "Node.js", "PostgreSQL", "Redis", "Elasticsearch"],
+    "pricing": [
+      { "tier": "Starter", "price": "₹1,999/user/mo", "features": ["Core CRM", "5GB storage", "Email integration"] },
+      { "tier": "Professional", "price": "₹5,199/user/mo", "features": ["AI scoring", "Automation", "Advanced reports"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Custom workflows", "SSO", "Dedicated support"] }
+    ],
+    "rating": 4.9,
+    "clients": 680,
+    "image": "crm",
+    "featured": true
+  },
+  {
+    "id": "cloud-erp-suite",
+    "name": "CloudERP Suite",
+    "tagline": "All-in-one enterprise resource planning for growing businesses",
+    "category": "saas",
+    "categoryLabel": "SaaS",
+    "description": "CloudERP Suite unifies finance, HR, inventory, procurement, and operations in one powerful platform. Built for scalability, it grows with your business from startup to enterprise.",
+    "features": [
+      "Financial management & accounting",
+      "HR & payroll automation",
+      "Inventory & supply chain",
+      "Procurement management",
+      "Business intelligence dashboards",
+      "Multi-currency & multi-entity support"
+    ],
+    "tech": ["Angular", "Java Spring", "Oracle DB", "Apache Kafka", "Docker"],
+    "pricing": [
+      { "tier": "SMB", "price": "₹15,999/mo", "features": ["Up to 50 users", "Core modules", "Email support"] },
+      { "tier": "Mid-Market", "price": "₹47,999/mo", "features": ["Up to 200 users", "All modules", "Phone support"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited users", "Custom modules", "Dedicated team"] }
+    ],
+    "rating": 4.7,
+    "clients": 290,
+    "image": "erp",
+    "featured": false
+  },
+  {
+    "id": "datapulse",
+    "name": "DataPulse",
+    "tagline": "Real-time business analytics & BI dashboard platform",
+    "category": "saas",
+    "categoryLabel": "SaaS",
+    "description": "DataPulse transforms raw data into actionable insights with real-time dashboards, automated reports, and AI-driven anomaly detection — connecting to 100+ data sources out of the box.",
+    "features": [
+      "100+ data source connectors",
+      "Real-time streaming dashboards",
+      "AI anomaly detection & alerts",
+      "Drag-and-drop report builder",
+      "Scheduled automated reports",
+      "Role-based access control"
+    ],
+    "tech": ["React", "Node.js", "ClickHouse", "Apache Flink", "Redis"],
+    "pricing": [
+      { "tier": "Basic", "price": "₹3,099/mo", "features": ["5 dashboards", "10 connectors", "Daily refresh"] },
+      { "tier": "Business", "price": "₹9,999/mo", "features": ["Unlimited dashboards", "All connectors", "Real-time"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Custom connectors", "White-label", "SLA"] }
+    ],
+    "rating": 4.8,
+    "clients": 530,
+    "image": "dashboard",
+    "featured": true
+  },
+  {
+    "id": "cloudvault",
+    "name": "CloudVault",
+    "tagline": "Secure enterprise cloud storage & automated backup",
+    "category": "cloud-devops",
+    "categoryLabel": "Cloud & DevOps",
+    "description": "CloudVault provides enterprise-grade cloud storage with end-to-end encryption, automated backup scheduling, version control, and disaster recovery — keeping your critical data safe and always accessible.",
+    "features": [
+      "End-to-end AES-256 encryption",
+      "Automated backup scheduling",
+      "File versioning & recovery",
+      "Geo-redundant replication",
+      "Compliance (SOC2, HIPAA, GDPR)",
+      "API & SDK for custom integration"
+    ],
+    "tech": ["Go", "AWS S3", "Terraform", "Kubernetes", "PostgreSQL"],
+    "pricing": [
+      { "tier": "Team", "price": "₹2,299/mo", "features": ["1TB storage", "7-day retention", "Basic encryption"] },
+      { "tier": "Business", "price": "₹7,999/mo", "features": ["10TB storage", "90-day retention", "Compliance reports"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited storage", "Unlimited retention", "Custom SLA"] }
+    ],
+    "rating": 4.9,
+    "clients": 410,
+    "image": "cloud",
+    "featured": false
+  },
+  {
+    "id": "deploykit",
+    "name": "DeployKit",
+    "tagline": "CI/CD pipeline automation & DevOps accelerator",
+    "category": "cloud-devops",
+    "categoryLabel": "Cloud & DevOps",
+    "description": "DeployKit streamlines your software delivery lifecycle with automated CI/CD pipelines, infrastructure-as-code, container orchestration, and one-click deployment to any cloud provider.",
+    "features": [
+      "Visual pipeline builder",
+      "GitHub, GitLab & Bitbucket sync",
+      "Docker & Kubernetes native",
+      "Multi-cloud deployment (AWS, GCP, Azure)",
+      "Infrastructure as Code (Terraform)",
+      "Real-time deployment monitoring"
+    ],
+    "tech": ["Go", "Docker", "Kubernetes", "Terraform", "Node.js"],
+    "pricing": [
+      { "tier": "Developer", "price": "₹1,499/mo", "features": ["3 pipelines", "2 environments", "Community support"] },
+      { "tier": "Team", "price": "₹6,299/mo", "features": ["20 pipelines", "Unlimited environments", "Slack alerts"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited pipelines", "RBAC", "Dedicated support"] }
+    ],
+    "rating": 4.8,
+    "clients": 375,
+    "image": "devops",
+    "featured": true
+  },
+  {
+    "id": "shopengine",
+    "name": "ShopEngine",
+    "tagline": "Full-stack e-commerce platform for modern retailers",
+    "category": "ecommerce",
+    "categoryLabel": "E-Commerce",
+    "description": "ShopEngine is a complete e-commerce solution with storefront builder, inventory management, multi-payment support, and AI-powered product recommendations — helping retailers grow their online revenue.",
+    "features": [
+      "Fully customizable storefronts",
+      "AI-powered product recommendations",
+      "Multi-currency & multi-language",
+      "Inventory & order management",
+      "20+ payment gateway integrations",
+      "SEO & marketing automation tools"
+    ],
+    "tech": ["Next.js", "Node.js", "MongoDB", "Stripe", "Elasticsearch"],
+    "pricing": [
+      { "tier": "Starter", "price": "₹2,299/mo", "features": ["100 products", "Basic storefront", "Email support"] },
+      { "tier": "Growth", "price": "₹7,999/mo", "features": ["10,000 products", "AI recommendations", "Analytics"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited products", "Custom integrations", "SLA"] }
+    ],
+    "rating": 4.7,
+    "clients": 890,
+    "image": "ecommerce",
+    "featured": true
+  },
+  {
+    "id": "paysync",
+    "name": "PaySync",
+    "tagline": "Unified payment gateway & subscription billing engine",
+    "category": "ecommerce",
+    "categoryLabel": "E-Commerce",
+    "description": "PaySync is a developer-friendly payment gateway that supports 50+ payment methods, recurring subscriptions, smart retry logic, and real-time revenue analytics — all through a single unified API.",
+    "features": [
+      "50+ payment methods supported",
+      "Subscription & recurring billing",
+      "Smart dunning & retry logic",
+      "Real-time revenue dashboards",
+      "Fraud detection & chargeback management",
+      "PCI DSS Level 1 compliant"
+    ],
+    "tech": ["Node.js", "React", "PostgreSQL", "Redis", "Stripe API"],
+    "pricing": [
+      { "tier": "Pay-as-you-go", "price": "2.5% + ₹25", "features": ["All payment methods", "Basic dashboard", "Email support"] },
+      { "tier": "Business", "price": "₹7,999/mo + 1.9%", "features": ["Subscriptions", "Advanced analytics", "Priority support"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Custom rates", "Dedicated account manager", "SLA"] }
+    ],
+    "rating": 4.8,
+    "clients": 640,
+    "image": "payment",
+    "featured": false
+  }
+]

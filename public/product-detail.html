@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Product — SyncWave Digital</title>
+  <meta name="description" id="page-desc" content="SyncWave Digital product details." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo"><div class="nav-logo-icon">🌊</div>SyncWave Digital</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/products" class="nav-link">Products</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/contact" class="btn btn-secondary btn-sm">Get in Touch</a>
+        <a href="/products" class="btn btn-primary btn-sm">All Products</a>
+        <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-mobile" style="display:none">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/products" class="nav-link">Products</a>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- LOADING STATE -->
+  <div id="loading-state" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav-height)">
+    <div style="text-align:center">
+      <div style="font-size:2.5rem;margin-bottom:16px;animation:floatY 2s ease-in-out infinite">🌊</div>
+      <p style="color:var(--color-text-muted)">Loading product details...</p>
+    </div>
+  </div>
+
+  <!-- CONTENT (hidden until loaded) -->
+  <div id="page-content" style="display:none">
+    <!-- DETAIL HERO -->
+    <section class="detail-hero">
+      <div class="container">
+        <div class="detail-breadcrumb">
+          <a href="/">Home</a>
+          <span class="detail-breadcrumb-sep">›</span>
+          <a href="/products">Products</a>
+          <span class="detail-breadcrumb-sep">›</span>
+          <span id="breadcrumb-name">Product</span>
+        </div>
+        <div class="detail-header">
+          <div>
+            <div class="detail-icon" id="detail-icon"></div>
+            <div id="detail-badge"></div>
+            <h1 class="detail-name" id="detail-name">Loading...</h1>
+            <p class="detail-tagline" id="detail-tagline"></p>
+            <div class="detail-meta">
+              <div class="detail-rating">
+                <span style="color:#F59E0B">★</span>
+                <span id="detail-rating"></span>
+              </div>
+              <span class="detail-clients" id="detail-clients"></span>
+            </div>
+            <div class="tech-stack" id="detail-tech"></div>
+          </div>
+          <div class="detail-cta-box">
+            <div class="detail-cta-price" id="cta-price"></div>
+            <div class="detail-cta-from">Starting price / month</div>
+            <a href="/contact" class="btn btn-primary">Get Started →</a>
+            <a href="/contact" class="btn btn-secondary">Request Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL BODY -->
+    <section class="detail-body">
+      <div class="container">
+        <div class="detail-grid">
+          <!-- Left column -->
+          <div>
+            <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:16px">About This Product</h2>
+            <p id="detail-description" style="color:var(--color-text-secondary);line-height:1.8;font-size:1rem;margin-bottom:40px"></p>
+
+            <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:8px">Key Features</h2>
+            <div class="features-list" id="detail-features"></div>
+          </div>
+
+          <!-- Right column -->
+          <div>
+            <div style="position:sticky;top:calc(var(--nav-height) + 24px)">
+              <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:4px">Pricing Plans</h3>
+              <p style="font-size:0.875rem;color:var(--color-text-muted);margin-bottom:16px">Choose the plan that works for you.</p>
+              <div class="pricing-cards" id="detail-pricing"></div>
+              <div style="margin-top:20px;padding:16px;background:var(--color-bg-alt);border-radius:var(--radius-md);border:1px solid var(--color-border)">
+                <p style="font-size:0.8125rem;color:var(--color-text-muted);text-align:center">
+                  ✓ 14-day free trial &nbsp;·&nbsp; ✓ No credit card required<br>✓ Cancel anytime
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED PRODUCTS -->
+    <section class="section services-bg">
+      <div class="container">
+        <h2 style="font-size:1.75rem;font-weight:700;margin-bottom:32px">Related Products</h2>
+        <div class="product-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div id="error-state" style="display:none;min-height:100vh;display:none;align-items:center;justify-content:center;padding-top:var(--nav-height)">
+    <div class="empty-state">
+      <div class="empty-state-icon">🔍</div>
+      <h2 class="empty-state-title">Product Not Found</h2>
+      <p class="empty-state-desc">We couldn't find the product you're looking for.</p>
+      <a href="/products" class="btn btn-primary" style="margin-top:20px">Browse All Products</a>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/product-detail.js"></script>
+</body>
+</html>

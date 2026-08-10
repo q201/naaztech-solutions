@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncWave Digital — Software Solutions That Scale</title>
+  <meta name="description" content="SyncWave Digital builds world-class AI, SaaS, mobile, cloud, and e-commerce software solutions trusted by 5,200+ businesses worldwide." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo" id="nav-logo">
+        <div class="nav-logo-icon">🌊</div>
+        SyncWave Digital
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link" id="nav-home">Home</a>
+        <a href="/products" class="nav-link" id="nav-products">Products</a>
+        <a href="/about" class="nav-link" id="nav-about">About</a>
+        <a href="/contact" class="nav-link" id="nav-contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/contact" class="btn btn-secondary btn-sm" id="nav-cta-secondary">Get in Touch</a>
+        <a href="/products" class="btn btn-primary btn-sm" id="nav-cta-primary">Explore Products</a>
+        <button class="nav-hamburger" aria-label="Toggle menu" id="nav-hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile" id="nav-mobile" style="display:none">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/products" class="nav-link">Products</a>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/contact" class="nav-link">Contact</a>
+      <a href="/products" class="btn btn-primary btn-sm" style="margin-top:8px">Explore Products</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Trusted by 5,200+ businesses worldwide
+          </div>
+          <h1 class="display-xl hero-title">
+            Software Solutions<br>That <span class="gradient-text">Scale With You</span>
+          </h1>
+          <p class="hero-description">
+            From AI-powered tools to enterprise SaaS platforms, SyncWave Digital delivers cutting-edge software that transforms how businesses operate, compete, and grow.
+          </p>
+          <div class="hero-cta">
+            <a href="/products" class="btn btn-primary btn-lg" id="hero-cta-primary">
+              Explore All Products →
+            </a>
+            <a href="/about" class="btn btn-secondary btn-lg" id="hero-cta-secondary">
+              Our Story
+            </a>
+          </div>
+          <div class="hero-trust">
+            <div class="hero-trust-avatars">
+              <div class="hero-trust-avatar" style="background:linear-gradient(135deg,#6366F1,#818CF8)">A</div>
+              <div class="hero-trust-avatar" style="background:linear-gradient(135deg,#06B6D4,#38BDF8)">S</div>
+              <div class="hero-trust-avatar" style="background:linear-gradient(135deg,#10B981,#34D399)">M</div>
+              <div class="hero-trust-avatar" style="background:linear-gradient(135deg,#F59E0B,#FCD34D)">R</div>
+            </div>
+            <p class="hero-trust-text">
+              <strong>4.8/5 avg rating</strong> across all products
+            </p>
+          </div>
+        </div>
+
+        <!-- Right — visual mockup -->
+        <div class="hero-visual">
+          <div class="hero-float-badge hero-float-badge-1">
+            <div class="float-badge-icon" style="background:#ECFDF5;color:#10B981">📈</div>
+            <div>
+              <div class="float-badge-label">Revenue Growth</div>
+              <div class="float-badge-value">+42% this quarter</div>
+            </div>
+          </div>
+
+          <div class="hero-mockup">
+            <div class="hero-mockup-header">
+              <div class="mockup-dots">
+                <span class="mockup-dot"></span>
+                <span class="mockup-dot"></span>
+                <span class="mockup-dot"></span>
+              </div>
+              <div class="mockup-bar">syncwave.io/dashboard</div>
+            </div>
+            <div class="hero-mockup-body">
+              <div class="mockup-stat-row">
+                <div class="mockup-stat">
+                  <div class="mockup-stat-val">12</div>
+                  <div class="mockup-stat-lbl">Products</div>
+                </div>
+                <div class="mockup-stat">
+                  <div class="mockup-stat-val">5.2k</div>
+                  <div class="mockup-stat-lbl">Clients</div>
+                </div>
+                <div class="mockup-stat">
+                  <div class="mockup-stat-val">48</div>
+                  <div class="mockup-stat-lbl">Countries</div>
+                </div>
+              </div>
+              <div class="mockup-chart" id="mockup-chart-bars"></div>
+              <div class="mockup-product-list">
+                <div class="mockup-product-item">
+                  <div class="mockup-product-icon" style="background:#F5F3FF;color:#8B5CF6">🤖</div>
+                  <div>
+                    <div class="mockup-product-name">NexaAI Assistant</div>
+                    <div class="mockup-product-cat">AI / ML</div>
+                  </div>
+                  <div class="mockup-product-price">₹3,999/mo</div>
+                </div>
+                <div class="mockup-product-item">
+                  <div class="mockup-product-icon" style="background:#EEF2FF;color:#6366F1">☁️</div>
+                  <div>
+                    <div class="mockup-product-name">SyncCRM</div>
+                    <div class="mockup-product-cat">SaaS</div>
+                  </div>
+                  <div class="mockup-product-price">₹1,999/mo</div>
+                </div>
+                <div class="mockup-product-item">
+                  <div class="mockup-product-icon" style="background:#ECFDF5;color:#10B981">🛍️</div>
+                  <div>
+                    <div class="mockup-product-name">ShopEngine</div>
+                    <div class="mockup-product-cat">E-Commerce</div>
+                  </div>
+                  <div class="mockup-product-price">₹2,299/mo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-float-badge hero-float-badge-2">
+            <div class="float-badge-icon" style="background:#EEF2FF;color:#6366F1">🚀</div>
+            <div>
+              <div class="float-badge-label">Deployments today</div>
+              <div class="float-badge-value">2,847 successful</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar" id="stats-bar">
+    <div class="container">
+      <div class="stats-bar-grid">
+        <div class="stat-item">
+          <div class="stat-item-val" data-counter="5200" data-suffix="+">5200+</div>
+          <div class="stat-item-label">Clients Worldwide</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item-val" data-counter="12">12</div>
+          <div class="stat-item-label">Software Products</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item-val" data-counter="48">48</div>
+          <div class="stat-item-label">Countries Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item-val">99.9%</div>
+          <div class="stat-item-label">Average Uptime SLA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" id="featured-products">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-eyebrow">Our Portfolio</div>
+        <h2 class="display-lg section-title">Featured Products</h2>
+        <p class="section-subtitle" style="margin:0 auto">
+          Explore our most popular software solutions, loved by thousands of businesses across 48 countries.
+        </p>
+      </div>
+      <div class="product-grid" id="featured-grid">
+        <!-- Filled by JS -->
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+      <div class="text-center" style="margin-top:48px">
+        <a href="/products" class="btn btn-secondary btn-lg" id="view-all-btn">View All 12 Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="section services-bg" id="services">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-eyebrow">What We Build</div>
+        <h2 class="display-lg section-title">5 Core Service Areas</h2>
+        <p class="section-subtitle" style="margin:0 auto">Every product we build is engineered for performance, reliability, and business impact.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon" style="background:#F5F3FF;color:#8B5CF6">🤖</div>
+          <h3 class="service-title">AI & Machine Learning</h3>
+          <p class="service-desc">From NLP chatbots to computer vision and predictive analytics — we bring AI to your business workflows without the complexity.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon" style="background:#ECFEFF;color:#06B6D4">📱</div>
+          <h3 class="service-title">Mobile & Web Development</h3>
+          <p class="service-desc">Cross-platform apps and no-code builders that help teams ship faster — for iOS, Android, and the modern web.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon" style="background:#EEF2FF;color:#6366F1">☁️</div>
+          <h3 class="service-title">SaaS Platforms</h3>
+          <p class="service-desc">CRM, ERP, analytics dashboards — battle-tested SaaS platforms built to handle everything from startups to enterprise scale.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon" style="background:#EFF6FF;color:#3B82F6">⚙️</div>
+          <h3 class="service-title">Cloud & DevOps</h3>
+          <p class="service-desc">Automated CI/CD, infrastructure-as-code, and secure cloud storage — we modernize how your team builds and deploys software.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon" style="background:#ECFDF5;color:#10B981">🛍️</div>
+          <h3 class="service-title">E-Commerce Solutions</h3>
+          <p class="service-desc">Full-stack storefronts and payment gateways with AI-powered recommendations — everything you need to sell online at scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-bg" id="testimonials">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-eyebrow">Customer Stories</div>
+        <h2 class="display-lg section-title" style="color:#fff">Loved by Teams Worldwide</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"NexaAI Assistant cut our customer support tickets by 60% in the first month. The ROI was immediate and the team was incredibly supportive during onboarding."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#6366F1,#818CF8)">S</div>
+            <div>
+              <div class="testimonial-name">Sarah Mitchell</div>
+              <div class="testimonial-role">CTO, Nexora Inc.</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"SyncCRM completely replaced our old system. The AI lead scoring alone has increased our conversion rate by 35%. Best investment this year."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#10B981,#34D399)">J</div>
+            <div>
+              <div class="testimonial-name">James Thornton</div>
+              <div class="testimonial-role">VP Sales, BrightScale</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"DeployKit reduced our deployment time from 4 hours to 12 minutes. Our engineering team calls it their superpower. Absolutely phenomenal product."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#F59E0B,#FCD34D)">A</div>
+            <div>
+              <div class="testimonial-name">Aisha Rahman</div>
+              <div class="testimonial-role">Lead DevOps, TechNova</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section" id="cta">
+    <div class="container cta-inner">
+      <h2 class="display-lg cta-title reveal">Ready to Build Something <br>Extraordinary?</h2>
+      <p class="cta-subtitle reveal">Join 5,200+ businesses already using SyncWave Digital products to transform their operations.</p>
+      <div class="cta-actions reveal">
+        <a href="/products" class="btn btn-white btn-lg" id="cta-explore">Browse All Products</a>
+        <a href="/contact" class="btn btn-outline-white btn-lg" id="cta-contact">Talk to Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">🌊</div>
+            SyncWave Digital
+          </a>
+          <p class="footer-brand-desc">Building software that scales — AI, SaaS, mobile, cloud, and e-commerce solutions for forward-thinking businesses.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer-social" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social" aria-label="GitHub">⌥</a>
+            <a href="#" class="footer-social" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Products</h4>
+          <div class="footer-links">
+            <a href="/products?category=ai-ml" class="footer-link">AI & ML Tools</a>
+            <a href="/products?category=saas" class="footer-link">SaaS Platforms</a>
+            <a href="/products?category=mobile-web" class="footer-link">Mobile & Web</a>
+            <a href="/products?category=cloud-devops" class="footer-link">Cloud & DevOps</a>
+            <a href="/products?category=ecommerce" class="footer-link">E-Commerce</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <div class="footer-links">
+            <a href="/about" class="footer-link">About Us</a>
+            <a href="/about#team" class="footer-link">Our Team</a>
+            <a href="#" class="footer-link">Careers</a>
+            <a href="#" class="footer-link">Blog</a>
+            <a href="/contact" class="footer-link">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Cookie Policy</a>
+            <a href="#" class="footer-link">Security</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 SyncWave Digital. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+          <a href="#" class="footer-link">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Animate chart bars
+    const chartHeights = [35, 55, 45, 70, 60, 85, 65, 90, 75, 95];
+    const chartEl = document.getElementById('mockup-chart-bars');
+    if (chartEl) {
+      chartHeights.forEach(h => {
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        bar.style.height = h + '%';
+        chartEl.appendChild(bar);
+      });
+    }
+
+    // Load featured products
+    async function loadFeatured() {
+      const grid = document.getElementById('featured-grid');
+      try {
+        const res = await fetch('/api/products?featured=true');
+        const data = await res.json();
+        if (data.success && data.data.length) {
+          grid.innerHTML = data.data.map(buildProductCard).join('');
+          // re-trigger scroll reveal
+          document.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
+            const observer = new IntersectionObserver(entries => {
+              entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
+            }, { threshold: 0.1 });
+            observer.observe(el);
+          });
+        }
+      } catch (e) {
+        grid.innerHTML = '<p style="color:var(--color-text-muted)">Failed to load products. Please refresh.</p>';
+      }
+    }
+    loadFeatured();
+  </script>
+</body>
+</html>

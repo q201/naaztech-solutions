@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — SyncWave Digital</title>
+  <meta name="description" content="Get in touch with SyncWave Digital. We're here to help you find the right software solution for your business." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo"><div class="nav-logo-icon">🌊</div>SyncWave Digital</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/products" class="nav-link">Products</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/products" class="btn btn-primary btn-sm">Explore Products</a>
+        <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-mobile" style="display:none">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/products" class="nav-link">Products</a>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-eyebrow">Get in Touch</div>
+      <h1 class="display-xl page-hero-title">Let's <span class="gradient-text">Talk</span></h1>
+      <p class="page-hero-sub">Have a question about our products? Want a custom quote? Our team responds within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT BODY -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Info Column -->
+        <div>
+          <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:32px">Contact Information</h2>
+
+          <div class="contact-info-item reveal">
+            <div class="contact-info-icon">📧</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">hello@syncwave.io</div>
+            </div>
+          </div>
+          <div class="contact-info-item reveal">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">+91 8439526972</div>
+            </div>
+          </div>
+          <div class="contact-info-item reveal">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Headquarters</div>
+              <div class="contact-info-value">Mohalla Lalabagh, Islam Nagar<br>Budaun, Uttar Pradesh, India</div>
+            </div>
+          </div>
+          <div class="contact-info-item reveal">
+            <div class="contact-info-icon">🕐</div>
+            <div>
+              <div class="contact-info-label">Response Time</div>
+              <div class="contact-info-value">Within 24 hours</div>
+            </div>
+          </div>
+
+          <div style="margin-top:40px" class="reveal">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--color-text-primary)">Other Offices</h3>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="padding:16px;background:var(--color-bg-alt);border-radius:var(--radius-md);border:1px solid var(--color-border)">
+                <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">🇮🇳 Budaun, UP</div>
+                <div style="font-size:0.8125rem;color:var(--color-text-muted)">Mohalla Lalabagh, Islam Nagar (Budaun)</div>
+              </div>
+              <div style="padding:16px;background:var(--color-bg-alt);border-radius:var(--radius-md);border:1px solid var(--color-border)">
+                <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">🇬🇧 London</div>
+                <div style="font-size:0.8125rem;color:var(--color-text-muted)">22 Bishopsgate, EC2N 4BQ</div>
+              </div>
+              <div style="padding:16px;background:var(--color-bg-alt);border-radius:var(--radius-md);border:1px solid var(--color-border)">
+                <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">🇸🇬 Singapore</div>
+                <div style="font-size:0.8125rem;color:var(--color-text-muted)">Marina Bay Financial Centre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="reveal">
+          <div class="contact-form-card">
+            <h2 style="font-size:1.375rem;font-weight:700;margin-bottom:8px">Send Us a Message</h2>
+            <p style="color:var(--color-text-muted);font-size:0.875rem;margin-bottom:32px">Fill out the form below and we'll get back to you promptly.</p>
+
+            <div id="form-success" class="form-success">
+              ✓ Your message was sent successfully! We'll be in touch within 24 hours.
+            </div>
+            <div id="form-error" class="form-error"></div>
+
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Full Name *</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="John Smith" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email Address *</label>
+                  <input type="email" id="contact-email" class="form-input" placeholder="john@company.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Subject</label>
+                <select id="contact-subject" class="form-select">
+                  <option value="">Select a topic...</option>
+                  <option value="Product Inquiry">Product Inquiry</option>
+                  <option value="Enterprise Pricing">Enterprise Pricing</option>
+                  <option value="Technical Support">Technical Support</option>
+                  <option value="Partnership">Partnership Opportunity</option>
+                  <option value="Demo Request">Request a Demo</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message *</label>
+                <textarea id="contact-message" class="form-textarea" placeholder="Tell us how we can help you..." required></textarea>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+                  Send Message →
+                </button>
+                <p style="font-size:0.8125rem;color:var(--color-text-muted)">We'll respond within 24 hours</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ STRIP -->
+  <section class="section-sm services-bg">
+    <div class="container">
+      <div class="section-header text-center reveal" style="margin-bottom:36px">
+        <h2 class="display-md">Frequently Asked Questions</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+        <div class="service-card reveal" style="padding:24px">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Do you offer a free trial?</h3>
+          <p style="font-size:0.875rem;color:var(--color-text-secondary)">Yes! All products include a 14-day free trial with no credit card required. Cancel anytime.</p>
+        </div>
+        <div class="service-card reveal" style="padding:24px">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Can I switch plans later?</h3>
+          <p style="font-size:0.875rem;color:var(--color-text-secondary)">Absolutely. Upgrade or downgrade at any time. Changes take effect immediately on a prorated basis.</p>
+        </div>
+        <div class="service-card reveal" style="padding:24px">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Do you offer enterprise pricing?</h3>
+          <p style="font-size:0.875rem;color:var(--color-text-secondary)">Yes — custom pricing, dedicated infrastructure, and SLA guarantees are available for enterprise customers.</p>
+        </div>
+        <div class="service-card reveal" style="padding:24px">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">What integrations do you support?</h3>
+          <p style="font-size:0.875rem;color:var(--color-text-secondary)">Each product includes dozens of native integrations and a REST API for custom connections.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo"><div class="nav-logo-icon">🌊</div>SyncWave Digital</a>
+          <p class="footer-brand-desc">Building software that scales.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Products</h4>
+          <div class="footer-links">
+            <a href="/products?category=ai-ml" class="footer-link">AI & ML</a>
+            <a href="/products?category=saas" class="footer-link">SaaS</a>
+            <a href="/products?category=mobile-web" class="footer-link">Mobile & Web</a>
+            <a href="/products?category=cloud-devops" class="footer-link">Cloud & DevOps</a>
+            <a href="/products?category=ecommerce" class="footer-link">E-Commerce</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <div class="footer-links">
+            <a href="/about" class="footer-link">About</a>
+            <a href="/contact" class="footer-link">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Terms</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 SyncWave Digital. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const successEl = document.getElementById('form-success');
+      const errorEl = document.getElementById('form-error');
+
+      successEl.style.display = 'none';
+      errorEl.style.display = 'none';
+
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value;
+      const message = document.getElementById('contact-message').value.trim();
+
+      if (!name || !email || !message) {
+        errorEl.textContent = 'Please fill in all required fields.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        const data = await res.json();
+        if (data.success) {
+          successEl.style.display = 'block';
+          this.reset();
+          showToast('Message sent! We\'ll be in touch soon.', 'success');
+        } else {
+          errorEl.textContent = data.message || 'Something went wrong. Please try again.';
+          errorEl.style.display = 'block';
+        }
+      } catch (err) {
+        errorEl.textContent = 'Network error. Please check your connection and try again.';
+        errorEl.style.display = 'block';
+      } finally {
+        btn.textContent = 'Send Message →';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

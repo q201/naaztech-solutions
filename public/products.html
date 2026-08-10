@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — SyncWave Digital</title>
+  <meta name="description" content="Browse SyncWave Digital's full portfolio of AI, SaaS, mobile, cloud, and e-commerce software products." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo"><div class="nav-logo-icon">🌊</div>SyncWave Digital</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/products" class="nav-link">Products</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/contact" class="btn btn-secondary btn-sm">Get in Touch</a>
+        <a href="/products" class="btn btn-primary btn-sm">Explore Products</a>
+        <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-mobile" style="display:none">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/products" class="nav-link">Products</a>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-eyebrow">Our Portfolio</div>
+      <h1 class="display-xl page-hero-title">All <span class="gradient-text">Products</span></h1>
+      <p class="page-hero-sub">12 software solutions across AI, SaaS, Mobile, Cloud & DevOps, and E-Commerce. Find the perfect fit for your business.</p>
+      <div class="search-wrapper" style="margin:0 auto">
+        <span class="search-icon">🔍</span>
+        <input type="search" class="search-input" id="product-search" placeholder="Search products, tech stacks..." autocomplete="off" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="section">
+    <div class="container">
+      <!-- Filter bar -->
+      <div class="filter-bar" id="filter-bar">
+        <!-- Filled by JS -->
+      </div>
+
+      <!-- Results count -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <p id="results-count" style="font-size:0.9rem;color:var(--color-text-muted)">Loading...</p>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--color-text-muted)">
+          Sort by:
+          <select id="sort-select" style="border:1px solid var(--color-border);border-radius:6px;padding:6px 10px;font-size:0.875rem;background:var(--color-bg);color:var(--color-text-primary)">
+            <option value="default">Default</option>
+            <option value="rating">Top Rated</option>
+            <option value="clients">Most Popular</option>
+            <option value="name">A – Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="product-grid" id="product-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <h2 class="display-md cta-title">Can't find what you need?</h2>
+      <p class="cta-subtitle">We build custom solutions tailored to your business. Let's talk.</p>
+      <div class="cta-actions">
+        <a href="/contact" class="btn btn-white btn-lg">Contact Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo"><div class="nav-logo-icon">🌊</div>SyncWave Digital</a>
+          <p class="footer-brand-desc">Building software that scales across AI, SaaS, mobile, cloud, and e-commerce.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Products</h4>
+          <div class="footer-links">
+            <a href="/products?category=ai-ml" class="footer-link">AI & ML</a>
+            <a href="/products?category=saas" class="footer-link">SaaS</a>
+            <a href="/products?category=mobile-web" class="footer-link">Mobile & Web</a>
+            <a href="/products?category=cloud-devops" class="footer-link">Cloud & DevOps</a>
+            <a href="/products?category=ecommerce" class="footer-link">E-Commerce</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <div class="footer-links">
+            <a href="/about" class="footer-link">About</a>
+            <a href="/contact" class="footer-link">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Terms</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 SyncWave Digital. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

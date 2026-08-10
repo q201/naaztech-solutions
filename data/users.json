@@ -1,0 +1,56 @@
+[
+  {
+    "id": "USR-001",
+    "name": "Sarah Jenkins",
+    "email": "sarah.j@globallogistics.io",
+    "plan": "enterprise",
+    "country": "United States",
+    "joined": "2024-01-15",
+    "status": "Active"
+  },
+  {
+    "id": "USR-002",
+    "name": "Marcus Vance",
+    "email": "marcus@vancetech.de",
+    "plan": "business",
+    "country": "Germany",
+    "joined": "2024-02-20",
+    "status": "Active"
+  },
+  {
+    "id": "USR-003",
+    "name": "Aisha Patel",
+    "email": "aisha@innovate.in",
+    "plan": "enterprise",
+    "country": "India",
+    "joined": "2024-03-02",
+    "status": "Active"
+  },
+  {
+    "id": "USR-004",
+    "name": "Lucas Silva",
+    "email": "lucas@silva.br",
+    "plan": "starter",
+    "country": "Brazil",
+    "joined": "2024-03-18",
+    "status": "Active"
+  },
+  {
+    "id": "USR-005",
+    "name": "Elena Rostova",
+    "email": "elena@skyline.co.uk",
+    "plan": "business",
+    "country": "United Kingdom",
+    "joined": "2024-04-05",
+    "status": "Pending"
+  },
+  {
+    "id": "USR-006",
+    "name": "Kenji Sato",
+    "email": "kenji@tokyo-systems.jp",
+    "plan": "enterprise",
+    "country": "Japan",
+    "joined": "2024-04-12",
+    "status": "Active"
+  }
+]
