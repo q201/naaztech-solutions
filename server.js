@@ -24,6 +24,7 @@ app.get('/products/:id', (req, res) => res.sendFile(path.join(__dirname, 'public
 app.get('/about', (req, res) => res.sendFile(path.join(__dirname, 'public', 'about.html')));
 app.get('/contact', (req, res) => res.sendFile(path.join(__dirname, 'public', 'contact.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
+app.get('/google40117981de1d6bfe.html', (req, res) => res.sendFile(path.join(__dirname, 'public', 'google40117981de1d6bfe.html')));
 
 // 404 fallback
 app.use((req, res) => {
