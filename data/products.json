@@ -130,6 +130,32 @@
     "featured": false
   },
   {
+    "id": "edulearn-lms",
+    "name": "EduLearn LMS",
+    "tagline": "All-in-one Learning Management System & Online Academy Builder",
+    "category": "saas",
+    "categoryLabel": "SaaS",
+    "description": "EduLearn LMS empowers educational institutions, universities, and corporate teams to build custom online academies, manage interactive courses, track student progress, and deliver video learning with automated certification.",
+    "features": [
+      "Drag-and-drop course builder & video streaming",
+      "Interactive quizzes, assignments & student grading",
+      "Student progress analytics & automated certificates",
+      "Live virtual classroom & Zoom / Meet integration",
+      "Multi-tenant university & enterprise portals",
+      "Built-in payment gateway for paid courses"
+    ],
+    "tech": ["React", "Node.js", "PostgreSQL", "AWS CloudFront", "Redis"],
+    "pricing": [
+      { "tier": "Starter", "price": "₹2,499/mo", "features": ["Up to 500 students", "10 courses", "Basic certificates"] },
+      { "tier": "Business", "price": "₹8,999/mo", "features": ["Up to 5,000 students", "Unlimited courses", "Live classes & Analytics"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited students", "White-label portal", "Dedicated SLA"] }
+    ],
+    "rating": 4.9,
+    "clients": 280,
+    "image": "web",
+    "featured": true
+  },
+  {
     "id": "synccrm",
     "name": "SyncCRM",
     "tagline": "Intelligent CRM built for modern sales teams",
