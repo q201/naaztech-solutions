@@ -2,23 +2,23 @@
   {
     "id": "nexaai-assistant",
     "name": "NexaAI Assistant",
-    "tagline": "Enterprise-grade AI chatbot & automation platform",
+    "tagline": "Enterprise RAG Pipeline & AI Chatbot Development Platform",
     "category": "ai-ml",
     "categoryLabel": "AI / ML",
-    "description": "NexaAI Assistant is a powerful conversational AI platform that transforms how enterprises interact with data and customers. Built on advanced large language models, it automates workflows, answers complex queries, and integrates seamlessly with your existing systems.",
+    "description": "NexaAI Assistant is a powerful conversational AI & RAG (Retrieval-Augmented Generation) platform. It empowers enterprises to build custom AI chatbots, query internal document knowledge bases with vector search, and deploy autonomous AI agents across their workflows.",
     "features": [
+      "RAG (Retrieval-Augmented Generation) pipeline for enterprise documents",
+      "Custom AI Chatbot & Autonomous Agent development",
+      "Vector Database integration (Pinecone, Qdrant, Pgvector)",
+      "LLM orchestration via LangChain & LlamaIndex",
       "Natural language understanding across 40+ languages",
-      "Seamless CRM & ERP integrations",
-      "Custom knowledge base training",
-      "Real-time sentiment analysis",
-      "GDPR-compliant data handling",
-      "99.9% uptime SLA"
+      "Seamless CRM, ERP & Slack integrations"
     ],
-    "tech": ["Python", "Node.js", "TensorFlow", "Redis", "PostgreSQL"],
+    "tech": ["Python", "LangChain", "LlamaIndex", "Pinecone", "FastAPI", "PostgreSQL"],
     "pricing": [
-      { "tier": "Starter", "price": "₹3,999/mo", "features": ["5 bots", "10k messages/mo", "Basic integrations"] },
-      { "tier": "Business", "price": "₹11,999/mo", "features": ["Unlimited bots", "100k messages/mo", "All integrations", "Priority support"] },
-      { "tier": "Enterprise", "price": "Custom", "features": ["Unlimited everything", "Dedicated infra", "SLA guarantee", "24/7 support"] }
+      { "tier": "Starter", "price": "₹3,999/mo", "features": ["5 AI Chatbots", "RAG Vector Indexing (10k docs)", "Basic integrations"] },
+      { "tier": "Business", "price": "₹11,999/mo", "features": ["Unlimited Chatbots", "Full RAG Pipeline (100k docs)", "Vector DB + Autonomous Agents", "Priority support"] },
+      { "tier": "Enterprise", "price": "Custom", "features": ["Custom LLM Fine-tuning", "Dedicated RAG Infrastructure", "SLA guarantee", "24/7 support"] }
     ],
     "rating": 4.9,
     "clients": 320,
