@@ -5,7 +5,43 @@
     "email": "uzzair@gmail.com",
     "subject": "Demo Request",
     "message": "Hi , I wnt tot make the  ecommerce website right ....\nso wannto make a  demo fromyou side right  .. pls  do contact me  and response  timely .",
-    "date": "2026-08-10 13:28",
+    "date": "2026-08-10 13:28 IST",
+    "status": "unread"
+  },
+  {
+    "id": "MSG-301",
+    "name": "David Miller",
+    "email": "david.m@cybersec.io",
+    "subject": "Enterprise RAG AI Integration Query",
+    "message": "Hello, we are interested in deploying custom RAG pipelines and AI Assistant for our 500-person team. Do you support custom SAML/SSO integration and on-prem deployment?",
+    "date": "2025-05-12 14:30 IST",
     "status": "read"
+  },
+  {
+    "id": "MSG-302",
+    "name": "Claire Dupont",
+    "email": "c.dupont@retailplus.fr",
+    "subject": "E-Commerce & Payment Gateway Demo Request",
+    "message": "We would like to schedule a service consultation for our e-commerce platform migration scheduled for next quarter.",
+    "date": "2025-05-11 09:15 IST",
+    "status": "read"
+  },
+  {
+    "id": "MSG-303",
+    "name": "Robert Zhang",
+    "email": "rzhang@techpulse.org",
+    "subject": "LMS & EdTech Platform Development",
+    "message": "Quick question regarding custom LMS video streaming and student certificate automation capabilities. What is the typical project timeline?",
+    "date": "2025-05-10 17:45 IST",
+    "status": "read"
+  },
+  {
+    "id": "MSG-304",
+    "name": "Sophia Martinez",
+    "email": "sophia@designcraft.co",
+    "subject": "Partnership Opportunity",
+    "message": "We build mobile apps and would love to partner with SyncWave Digital to co-market custom web and AI software services.",
+    "date": "2025-05-08 11:20 IST",
+    "status": "replied"
   }
 ]
