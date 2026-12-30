@@ -1,9 +1,3 @@
-databases:
-  - name: naaztech-db
-    databaseName: naaztech
-    user: naaztech_user
-    plan: free
-
 services:
   - type: web
     name: naaztech-solutions
@@ -15,9 +9,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: naaztech-db
-          property: connectionString
+        sync: false
       - key: NEXTAUTH_URL
         value: https://naaztechsolutions.in
       - key: NEXTAUTH_SECRET
