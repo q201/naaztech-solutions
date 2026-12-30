@@ -1,5 +1,5 @@
 /* ===================================================
-   SyncWave Digital — Product Detail Page Logic
+   NaazTech Solutions — Product Detail Page Logic
    =================================================== */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function renderProduct(p) {
   // Meta
-  document.getElementById('page-title').textContent = `${p.name} — SyncWave Digital`;
+  document.getElementById('page-title').textContent = `${p.name} — NaazTech Solutions`;
   document.getElementById('page-desc').textContent = p.tagline;
   document.getElementById('breadcrumb-name').textContent = p.name;
 

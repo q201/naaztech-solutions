@@ -33,10 +33,10 @@ function writeJson(filePath, data) {
 
 // Admin Auth Constants
 const ADMIN_CREDENTIALS = {
-  email: process.env.ADMIN_EMAIL || 'admin@syncwave.io',
+  email: process.env.ADMIN_EMAIL || 'admin@naaztechsolutions.in',
   password: process.env.ADMIN_PASSWORD || 'admin123'
 };
-const ADMIN_TOKEN = 'syncwave_admin_secret_token_2025';
+const ADMIN_TOKEN = 'naaztech_admin_secret_token_2026';
 
 // -------------------------------------------------------------
 // ADMIN AUTH ENDPOINTS

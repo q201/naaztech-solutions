@@ -1,5 +1,5 @@
 /**
- * SyncWave Digital — Admin Panel Controller
+ * NaazTech Solutions — Admin Panel Controller
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
   checkAdminAuth();
 
   function checkAdminAuth() {
-    const token = localStorage.getItem('syncwave_admin_token');
+    const token = localStorage.getItem('naaztech_admin_token');
     if (!token) {
       showLoginScreen();
       return;
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
           hideLoginScreen();
           initAdminApp();
         } else {
-          localStorage.removeItem('syncwave_admin_token');
+          localStorage.removeItem('naaztech_admin_token');
           showLoginScreen();
         }
       })
@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await res.json();
 
         if (data.success && data.token) {
-          localStorage.setItem('syncwave_admin_token', data.token);
+          localStorage.setItem('naaztech_admin_token', data.token);
           hideLoginScreen();
           initAdminApp();
           showToast('Authenticated! Welcome back, Admin.', 'success');
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnLogout) {
     btnLogout.addEventListener('click', (e) => {
       e.preventDefault();
-      localStorage.removeItem('syncwave_admin_token');
+      localStorage.removeItem('naaztech_admin_token');
       isAppInitialized = false;
       showLoginScreen();
       showToast('Logged out of Admin Panel', 'info');

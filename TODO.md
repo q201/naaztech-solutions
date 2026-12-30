@@ -1,6 +1,6 @@
-# 🌊 SyncWave Digital — Central Roadmap & TODO List
+# ⚡ NaazTech Solutions — Central Roadmap & TODO List
 
-Central tracking document for SyncWave Digital development phases, completed milestones, and upcoming feature implementations.
+Central tracking document for NaazTech Solutions development phases, completed milestones, and upcoming feature implementations.
 
 ---
 
@@ -44,7 +44,7 @@ Central tracking document for SyncWave Digital development phases, completed mil
 
 ### 4. 📧 Automated Email Notifications
 - [ ] **Nodemailer / Resend Integration**: Send instant confirmation email when a user submits a contact/quote form.
-- [ ] **Admin Notification Alert**: Email notification to `support@syncwave.io` on new inquiries.
+- [ ] **Admin Notification Alert**: Email notification to `support@naaztechsolutions.in` on new inquiries.
 
 ---
 

@@ -1,5 +1,5 @@
 /* ===================================================
-   SyncWave Digital — Shared Utilities & Navigation
+   NaazTech Solutions — Shared Utilities & Navigation
    =================================================== */
 
 // --- Navbar scroll behavior ---

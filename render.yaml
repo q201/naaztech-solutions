@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: syncwave-digital
+    name: naaztech-solutions
     env: node
     buildCommand: npm install
     startCommand: npm start
@@ -8,6 +8,6 @@ services:
       - key: NODE_ENV
         value: production
       - key: ADMIN_EMAIL
-        value: admin@syncwave.io
+        value: admin@naaztechsolutions.in
       - key: ADMIN_PASSWORD
         value: admin123

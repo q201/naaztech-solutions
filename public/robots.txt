@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/admin/
 
-Sitemap: https://syncwave-digital.onrender.com/sitemap.xml
+Sitemap: https://naaztechsolutions.in/sitemap.xml

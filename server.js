@@ -40,5 +40,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n🚀 SyncWave Digital server running at http://localhost:${PORT}\n`);
+  console.log(`\n🚀 NaazTech Solutions server running at http://localhost:${PORT}\n`);
 });

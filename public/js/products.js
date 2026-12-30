@@ -1,5 +1,5 @@
 /* ===================================================
-   SyncWave Digital — Products Listing Page Logic
+   NaazTech Solutions — Products Listing Page Logic
    =================================================== */
 
 let allProducts = [];
