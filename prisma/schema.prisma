@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  role          UserRole  @default(CUSTOMER)
+  phone         String?
+  company       String?
+  country       String?
+  bio           String?
+  plan          String    @default("starter")
+  status        String    @default("Active")
+  joined        String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  orders   Order[]
+  messages Message[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Service {
+  id            String   @id
+  name          String
+  tagline       String
+  category      String
+  categoryLabel String
+  description   String   @db.Text
+  features      String[]
+  tech          String[]
+  pricing       Json
+  rating        Float    @default(4.8)
+  clients       Int      @default(0)
+  image         String   @default("saas")
+  featured      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  orders Order[]
+}
+
+model Order {
+  id          String   @id
+  clientName  String
+  clientEmail String
+  serviceId   String?
+  serviceName String
+  plan        String
+  amount      String
+  date        String
+  status      String   @default("pending")
+  userId      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  service Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Message {
+  id        String   @id
+  name      String
+  email     String
+  subject   String   @default("General Inquiry")
+  message   String   @db.Text
+  date      String
+  status    String   @default("unread")
+  userId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model BlogCategory {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String     @unique
+  description String?    @db.Text
+  icon        String     @default("📂")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  posts BlogPost[]
+}
+
+model BlogPost {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  excerpt      String        @db.Text
+  content      String        @db.Text
+  coverIcon    String        @default("📝")
+  coverImage   String?
+  category     String        @default("Engineering")
+  categoryId   String?
+  tags         String[]
+  authorName   String
+  authorRole   String
+  readTime     String        @default("5 min read")
+  published    Boolean       @default(true)
+  featured     Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  categoryRel BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([categoryId])
+  @@index([published, createdAt])
+}
