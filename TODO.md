@@ -7,7 +7,7 @@ Central tracking document for NaazTech Solutions development phases, completed m
 ## 🎯 Current Status Summary
 - **Current Architecture**: Service-Based Agency Model (AI & RAG, Web & Mobile, LMS, Enterprise SaaS, Cloud & DevOps, E-Commerce)
 - **Pricing Model**: Requirement-Based Custom Quotes & Consultation CTAs
-- **Git Branch**: `main` (`q201/syncwave-digital`)
+- **Git Branch**: `main` (`q201/naaztech-solutions`)
 - **Deployment Status**: Configured for Render (`render.yaml` + GitHub Actions CI/CD)
 
 ---
@@ -18,7 +18,7 @@ Central tracking document for NaazTech Solutions development phases, completed m
 - [x] **Currency Localization**: Updated all pricing references to Indian Rupee (₹ / INR).
 - [x] **Contact & Address Info**: Updated phone to `+91 8439526972` and single office location to `Mohalla Lalabagh, Islam Nagar (Budaun), UP, India`.
 - [x] **Admin Authentication Gate**: Protected `/admin` panel with an authentication login screen, API verification endpoints (`POST /api/admin/login`, `GET /api/admin/verify`), and session logout.
-- [x] **GitHub & Account Alignment**: Configured repository and commits under account `q201` (`q201/syncwave-digital`).
+- [x] **GitHub & Account Alignment**: Configured repository and commits under account `q201` (`q201/naaztech-solutions`).
 - [x] **CI/CD Pipeline**: Configured GitHub Actions workflow (`.github/workflows/ci-cd.yml`) with automated build checks and deploy hooks.
 - [x] **Render Deployment Blueprint**: Added `render.yaml` for 1-click cloud web service deployment.
 - [x] **Timezone Setup**: Configured message timestamps in Indian Standard Time (IST — `Asia/Kolkata`).

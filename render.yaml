@@ -2,12 +2,23 @@ services:
   - type: web
     name: naaztech-solutions
     env: node
-    buildCommand: npm install
-    startCommand: npm start
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npx prisma db push && npm start
     envVars:
       - key: NODE_ENV
         value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: NEXTAUTH_URL
+        value: https://naaztechsolutions.in
+      - key: NEXTAUTH_SECRET
+        generateValue: true
       - key: ADMIN_EMAIL
         value: admin@naaztechsolutions.in
       - key: ADMIN_PASSWORD
-        value: admin123
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

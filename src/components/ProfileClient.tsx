@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 
@@ -219,6 +220,16 @@ export function ProfileClient({ initialProfile }: { initialProfile: ProfileData 
                     </div>
                   )}
                 </div>
+
+                {profile.role === 'ADMIN' && (
+                  <Link
+                    href="/admin"
+                    className="btn btn-primary"
+                    style={{ width: '100%', justifyContent: 'center', marginBottom: 10 }}
+                  >
+                    Open Admin Dashboard →
+                  </Link>
+                )}
 
                 <button
                   type="button"
