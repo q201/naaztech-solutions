@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { AuthProvider } from '@/components/AuthProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import { HideOnAdmin } from '@/components/HideOnAdmin';
 import { RevealObserver } from '@/components/RevealObserver';
 
 export const metadata: Metadata = {
@@ -49,11 +51,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="apple-touch-icon" href="/favicon.png" />
       </head>
       <body>
+        <GoogleAnalytics />
         <AuthProvider>
-          <Navbar />
+          <HideOnAdmin>
+            <Navbar />
+          </HideOnAdmin>
           <RevealObserver />
           <main>{children}</main>
-          <Footer />
+          <HideOnAdmin>
+            <Footer />
+          </HideOnAdmin>
         </AuthProvider>
       </body>
     </html>

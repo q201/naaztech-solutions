@@ -4,7 +4,12 @@ import { requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
 
 const patchOrderSchema = z.object({
-  status: z.enum(['pending', 'processing', 'completed', 'cancelled']),
+  clientName: z.string().trim().min(2).max(120).optional(),
+  clientEmail: z.string().trim().email().optional(),
+  serviceName: z.string().trim().min(2).max(160).optional(),
+  plan: z.string().trim().min(1).max(80).optional(),
+  amount: z.string().trim().min(1).max(80).optional(),
+  status: z.enum(['pending', 'processing', 'completed', 'cancelled']).optional(),
 });
 
 export async function PATCH(
@@ -19,12 +24,15 @@ export async function PATCH(
     const body = await req.json();
     const parsed = patchOrderSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ success: false, message: 'Invalid order status.' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, message: parsed.error.issues[0]?.message || 'Invalid order update.' },
+        { status: 400 }
+      );
     }
 
     const updated = await prisma.order.update({
       where: { id },
-      data: { status: parsed.data.status },
+      data: parsed.data,
     });
     return NextResponse.json({ success: true, data: updated });
   } catch (err) {

@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { z } from 'zod';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { notifyInquiry } from '@/lib/email';
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, 'Please provide your name.').max(100),
@@ -38,6 +39,13 @@ export async function POST(req: Request) {
         status: 'unread',
         userId: session?.user?.id || null,
       },
+    });
+
+    await notifyInquiry({
+      name: parsed.data.name,
+      email: parsed.data.email,
+      subject: parsed.data.subject || 'General Inquiry',
+      message: parsed.data.message,
     });
 
     return NextResponse.json(

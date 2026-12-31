@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { ProductsCatalog } from '@/components/ProductsCatalog';
+import { QuoteCalculator } from '@/components/QuoteCalculator';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,6 +52,8 @@ export default async function ProductsPage({
   return (
     <>
       <ProductsCatalog initialProducts={products} initialCategory={params.category || 'all'} />
+
+      <QuoteCalculator />
 
       <section className="cta-section">
         <div className="container cta-inner">

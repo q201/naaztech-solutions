@@ -52,6 +52,13 @@ export function Navbar() {
             Services
           </Link>
           <Link
+            href="/digital-products"
+            className={`nav-link${isActive('/digital-products') ? ' active' : ''}`}
+            id="nav-digital-products"
+          >
+            Digital Products
+          </Link>
+          <Link
             href="/blogs"
             className={`nav-link${isActive('/blogs') ? ' active' : ''}`}
             id="nav-blogs"
@@ -114,6 +121,12 @@ export function Navbar() {
         </Link>
         <Link href="/services" className={`nav-link${isActive('/services') ? ' active' : ''}`}>
           Services
+        </Link>
+        <Link
+          href="/digital-products"
+          className={`nav-link${isActive('/digital-products') ? ' active' : ''}`}
+        >
+          Digital Products
         </Link>
         <Link href="/blogs" className={`nav-link${isActive('/blogs') ? ' active' : ''}`}>
           Blogs

@@ -46,3 +46,27 @@ export async function PATCH(
     return NextResponse.json({ success: false, message: 'Failed to update user.' }, { status: 500 });
   }
 }
+
+export async function DELETE(
+  _req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { error, session } = await requireAdmin();
+  if (error) return error;
+
+  try {
+    const { id } = await context.params;
+    if (session?.user?.id === id) {
+      return NextResponse.json(
+        { success: false, message: 'You cannot delete your own active admin account.' },
+        { status: 400 }
+      );
+    }
+
+    await prisma.user.delete({ where: { id } });
+    return NextResponse.json({ success: true, message: 'User deleted.' });
+  } catch (err) {
+    console.error('DELETE /api/admin/users/[id] error:', err);
+    return NextResponse.json({ success: false, message: 'Failed to delete user.' }, { status: 500 });
+  }
+}

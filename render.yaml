@@ -22,3 +22,5 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
+      - key: NEXT_PUBLIC_GA_ID
+        value: G-DZWQT5NCGV

@@ -53,6 +53,9 @@ export function Footer() {
               <Link href="/services?category=ecommerce" className="footer-link">
                 E-Commerce
               </Link>
+              <Link href="/digital-products" className="footer-link">
+                Digital Products
+              </Link>
             </div>
           </div>
 

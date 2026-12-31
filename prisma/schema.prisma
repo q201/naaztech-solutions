@@ -161,3 +161,66 @@ model BlogPost {
   @@index([categoryId])
   @@index([published, createdAt])
 }
+
+model DigitalProductCategory {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String   @unique
+  icon        String   @default("📦")
+  description String?  @db.Text
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products DigitalProduct[]
+}
+
+model DigitalProduct {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  title             String
+  tagline           String
+  description       String   @db.Text
+  categoryId        String?
+  priceInr          Int      @default(0)
+  compareAtPriceInr Int?
+  format            String   @default("PDF")
+  fileSize          String?
+  coverIcon         String   @default("📦")
+  coverImage        String?
+  highlights        String[]
+  downloadUrl       String?
+  licenseType       String   @default("Personal & Commercial Use")
+  downloadsCount    Int      @default(0)
+  featured          Boolean  @default(false)
+  published         Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  categoryRel DigitalProductCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  orders      DigitalOrder[]
+
+  @@index([categoryId])
+  @@index([published, featured])
+}
+
+model DigitalOrder {
+  id              String   @id @default(cuid())
+  productId       String
+  buyerName       String
+  buyerEmail      String
+  amountInr       Int      @default(0)
+  paymentProvider String   @default("manual")
+  paymentId       String?
+  status          String   @default("pending")
+  downloadToken   String   @unique @default(cuid())
+  downloadsUsed   Int      @default(0)
+  downloadLimit   Int      @default(5)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  product DigitalProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([buyerEmail])
+}

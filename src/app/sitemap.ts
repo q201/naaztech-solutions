@@ -9,19 +9,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE_URL}/services`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    {
+      url: `${BASE_URL}/digital-products`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
     { url: `${BASE_URL}/blogs`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
   ];
 
   try {
-    const [services, posts, categories] = await Promise.all([
+    const [services, posts, categories, products, productCategories] = await Promise.all([
       prisma.service.findMany({ select: { id: true, updatedAt: true } }),
       prisma.blogPost.findMany({
         where: { published: true },
         select: { slug: true, updatedAt: true },
       }),
       prisma.blogCategory.findMany({ select: { slug: true, updatedAt: true } }),
+      prisma.digitalProduct.findMany({
+        where: { published: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.digitalProductCategory.findMany({ select: { slug: true, updatedAt: true } }),
     ]);
 
     const serviceRoutes: MetadataRoute.Sitemap = services.map((s) => ({
@@ -45,7 +56,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-    return [...staticRoutes, ...serviceRoutes, ...categoryRoutes, ...postRoutes];
+    const productCategoryRoutes: MetadataRoute.Sitemap = productCategories.map((c) => ({
+      url: `${BASE_URL}/digital-products/category/${c.slug}`,
+      lastModified: c.updatedAt,
+      changeFrequency: 'weekly',
+      priority: 0.75,
+    }));
+
+    const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
+      url: `${BASE_URL}/digital-products/${p.slug}`,
+      lastModified: p.updatedAt,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    }));
+
+    return [
+      ...staticRoutes,
+      ...serviceRoutes,
+      ...categoryRoutes,
+      ...postRoutes,
+      ...productCategoryRoutes,
+      ...productRoutes,
+    ];
   } catch {
     return staticRoutes;
   }
