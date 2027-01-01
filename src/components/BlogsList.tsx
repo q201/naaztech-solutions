@@ -33,6 +33,7 @@ export interface BlogListItem {
 
 export function BlogsList({
   initialPosts,
+  initialTotal,
   recentPosts,
   categories,
   initialCategory = 'all',
@@ -41,6 +42,7 @@ export function BlogsList({
   heroSubtitle = 'Practical guides on RAG pipelines, Next.js, cloud architecture, and building software that scales in production.',
 }: {
   initialPosts: BlogListItem[];
+  initialTotal?: number;
   recentPosts?: RecentBlogItem[];
   categories: BlogCategoryItem[];
   initialCategory?: string;
@@ -48,7 +50,12 @@ export function BlogsList({
   heroTitle?: string;
   heroSubtitle?: string;
 }) {
+  const PAGE_SIZE = 6;
+  const [posts, setPosts] = useState<BlogListItem[]>(initialPosts);
+  const [total, setTotal] = useState<number>(initialTotal ?? initialPosts.length);
+  const [page, setPage] = useState<number>(1);
   const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const activeCategoryObj = useMemo(
     () => categories.find((c) => c.slug === initialCategory) || null,
@@ -60,18 +67,63 @@ export function BlogsList({
     return initialPosts.slice(0, 5);
   }, [recentPosts, initialPosts]);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return initialPosts.filter((p) => {
-      return (
-        !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.excerpt.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q))
+  async function fetchBlogs(opts: { nextSearch: string; nextPage: number; append: boolean }) {
+    setLoading(true);
+    try {
+      const qs = new URLSearchParams({
+        category: initialCategory,
+        search: opts.nextSearch.trim(),
+        page: String(opts.nextPage),
+        limit: String(PAGE_SIZE),
+      });
+      const res = await fetch(`/api/blogs?${qs.toString()}`);
+      const data = await res.json();
+      if (!data.success) return;
+
+      const mapped: BlogListItem[] = (data.data || []).map(
+        (p: {
+          id: string;
+          slug: string;
+          title: string;
+          excerpt: string;
+          coverIcon: string;
+          coverImage?: string | null;
+          category: string;
+          categoryRel?: { slug: string } | null;
+          tags: string[];
+          authorName: string;
+          authorRole: string;
+          readTime: string;
+          featured: boolean;
+          createdAt: string;
+        }) => ({
+          id: p.id,
+          slug: p.slug,
+          title: p.title,
+          excerpt: p.excerpt,
+          coverIcon: p.coverIcon,
+          coverImage: p.coverImage,
+          category: p.category,
+          categorySlug: p.categoryRel?.slug || null,
+          tags: p.tags,
+          authorName: p.authorName,
+          authorRole: p.authorRole,
+          readTime: p.readTime,
+          featured: p.featured,
+          createdAt: p.createdAt,
+        })
       );
-    });
-  }, [initialPosts, search]);
+
+      setPosts((prev) => (opts.append ? [...prev, ...mapped] : mapped));
+      setTotal(data.total ?? 0);
+      setPage(opts.nextPage);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const hasMore = posts.length < total;
+  const remaining = Math.max(0, total - posts.length);
 
   return (
     <>
@@ -91,16 +143,29 @@ export function BlogsList({
             )}
           </h1>
           <p className="page-hero-sub">{heroSubtitle}</p>
-          <div className="search-wrapper" style={{ margin: '0 auto' }}>
+          <form
+            className="search-wrapper"
+            style={{ margin: '0 auto' }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              void fetchBlogs({ nextSearch: search, nextPage: 1, append: false });
+            }}
+          >
             <span className="search-icon">🔍</span>
             <input
               type="search"
               className="search-input"
               placeholder="Search articles, topics, tags..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearch(val);
+                if (val === '') {
+                  void fetchBlogs({ nextSearch: '', nextPage: 1, append: false });
+                }
+              }}
             />
-          </div>
+          </form>
         </div>
       </section>
 
@@ -136,7 +201,8 @@ export function BlogsList({
             </div>
 
             <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
-              Showing {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+              Showing {posts.length} of {total}{' '}
+              {total === 1 ? 'article' : 'articles'}
               {activeCategoryObj ? ` in ${activeCategoryObj.name}` : ''}
             </p>
           </div>
@@ -152,13 +218,14 @@ export function BlogsList({
             className="blogs-layout-grid"
           >
             <div>
-              {filtered.length > 0 ? (
+              {posts.length > 0 ? (
+                <>
                 <div
                   className="product-grid"
                   style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}
                 >
-                  {filtered.map((post) => (
-                    <article key={post.id} className="product-card reveal" style={{ overflow: 'hidden' }}>
+                  {posts.map((post) => (
+                    <article key={post.id} className="product-card" style={{ overflow: 'hidden' }}>
                       {post.coverImage ? (
                         <Link
                           href={`/blogs/${post.slug}`}
@@ -247,6 +314,22 @@ export function BlogsList({
                     </article>
                   ))}
                 </div>
+
+                {hasMore && (
+                  <div style={{ textAlign: 'center', marginTop: 32 }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-lg"
+                      disabled={loading}
+                      onClick={() =>
+                        void fetchBlogs({ nextSearch: search, nextPage: page + 1, append: true })
+                      }
+                    >
+                      {loading ? 'Loading...' : `Load More Articles (${remaining} remaining)`}
+                    </button>
+                  </div>
+                )}
+                </>
               ) : (
                 <div className="empty-state">
                   <div className="empty-state-icon">📝</div>

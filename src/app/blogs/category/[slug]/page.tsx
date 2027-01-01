@@ -56,19 +56,26 @@ export default async function BlogCategoryPage({
     notFound();
   }
 
-  const rawPosts = await prisma.blogPost
-    .findMany({
-      where: {
-        published: true,
-        OR: [
-          { categoryId: category.id },
-          { category: { equals: category.name, mode: 'insensitive' } },
-        ],
-      },
-      include: { categoryRel: { select: { slug: true } } },
-      orderBy: [{ featured: 'desc' }, { createdAt: 'desc' }],
-    })
-    .catch(() => []);
+  const PAGE_SIZE = 6;
+  const postWhere = {
+    published: true,
+    OR: [
+      { categoryId: category.id },
+      { category: { equals: category.name, mode: 'insensitive' as const } },
+    ],
+  };
+
+  const [totalPosts, rawPosts] = await Promise.all([
+    prisma.blogPost.count({ where: postWhere }).catch(() => 0),
+    prisma.blogPost
+      .findMany({
+        where: postWhere,
+        include: { categoryRel: { select: { slug: true } } },
+        orderBy: [{ featured: 'desc' }, { createdAt: 'desc' }],
+        take: PAGE_SIZE,
+      })
+      .catch(() => []),
+  ]);
 
   const categories: BlogCategoryItem[] = rawCats.map((c) => ({
     id: c.id,
@@ -110,6 +117,7 @@ export default async function BlogCategoryPage({
   return (
     <BlogsList
       initialPosts={posts}
+      initialTotal={totalPosts}
       recentPosts={recentPosts}
       categories={categories}
       initialCategory={category.slug}

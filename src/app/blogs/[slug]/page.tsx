@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await prisma.blogPost
-    .findUnique({ where: { slug }, select: { title: true, excerpt: true } })
+    .findUnique({ where: { slug }, select: { title: true, excerpt: true, tags: true, slug: true } })
     .catch(() => null);
 
   if (!post) {
@@ -23,12 +23,51 @@ export async function generateMetadata({
   return {
     title: `${post.title} — NaazTech Solutions Blog`,
     description: post.excerpt,
+    keywords: post.tags,
+    alternates: { canonical: `/blogs/${post.slug}` },
+    robots: { index: true, follow: true },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: `https://naaztechsolutions.in/blogs/${post.slug}`,
+      type: 'article',
+    },
   };
 }
 
 function renderInlineCode(text: string): ReactNode[] {
-  const parts = text.split(/(`[^`]+`)/g);
-  return parts.map((part, i) => {
+  const tokens = text.split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*)/g);
+  return tokens.map((part, i) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isInternal = href.startsWith('/');
+      if (isInternal) {
+        return (
+          <Link
+            key={i}
+            href={href}
+            style={{ color: 'var(--color-accent)', fontWeight: 600, textDecoration: 'underline' }}
+          >
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={i}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'var(--color-accent)', fontWeight: 600, textDecoration: 'underline' }}
+        >
+          {label}
+        </a>
+      );
+    }
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
     if (part.startsWith('`') && part.endsWith('`')) {
       return (
         <code

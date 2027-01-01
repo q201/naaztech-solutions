@@ -26,20 +26,24 @@ export const metadata: Metadata = {
   },
 };
 
+const PAGE_SIZE = 6;
+
 export default async function DigitalProductsPage() {
-  const [categories, products] = await Promise.all([
+  const [categories, totalProducts, products] = await Promise.all([
     prisma.digitalProductCategory.findMany({
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
       include: {
         _count: { select: { products: { where: { published: true } } } },
       },
     }),
+    prisma.digitalProduct.count({ where: { published: true } }),
     prisma.digitalProduct.findMany({
       where: { published: true },
       include: {
         categoryRel: { select: { id: true, slug: true, name: true, icon: true } },
       },
       orderBy: [{ featured: 'desc' }, { createdAt: 'desc' }],
+      take: PAGE_SIZE,
     }),
   ]);
 
@@ -107,7 +111,11 @@ export default async function DigitalProductsPage() {
           </p>
         </div>
 
-        <DigitalProductsCatalog categories={storeCategories} products={storeProducts} />
+        <DigitalProductsCatalog
+          categories={storeCategories}
+          products={storeProducts}
+          initialTotal={totalProducts}
+        />
 
         {/* Custom Bundle CTA */}
         <div

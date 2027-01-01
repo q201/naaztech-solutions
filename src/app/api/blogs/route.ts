@@ -5,9 +5,9 @@ export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category')?.trim();
-    const search = searchParams.get('search')?.trim();
+    const search = (searchParams.get('search') || searchParams.get('q') || '').trim();
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
-    const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '12', 10) || 12));
+    const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '6', 10) || 6));
 
     const where = {
       published: true,
@@ -56,6 +56,7 @@ export async function GET(req: Request) {
       page,
       limit,
       totalPages: Math.max(1, Math.ceil(total / limit)),
+      hasMore: page * limit < total,
       data: posts,
     });
   } catch (err) {
