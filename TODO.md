@@ -11,6 +11,13 @@ Central tracking document for NaazTech Solutions development phases, completed m
 - **Git Branch**: `main` (`q201/naaztech-solutions`)
 - **Deployment Status**: Configured for Render (`render.yaml` + GitHub Actions CI/CD)
 
+### 💳 Payment Options Status (Recorded for Reference)
+- **Payoneer** — Approved / Active (International buyers: bank transfer, invoice, no Stripe dependency)
+- **Wise** — Active subscription (available for international transfers/invoices)
+- **Skydo** — Active subscription (available for international transfers/invoices)
+- **Razorpay** — Wired in code (UPI, Indian Cards, NetBanking); awaiting live/test API keys in Render
+- **Stripe** — Wired in code (International Cards); **pending account verification**
+
 ---
 
 ## ✅ Completed Milestones
