@@ -48,11 +48,6 @@ export function DigitalOrderForm({
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('razorpay');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [demoStep, setDemoStep] = useState<{
-    orderId: string;
-    amountInr: number;
-    label: string;
-  } | null>(null);
   const [payoneerStep, setPayoneerStep] = useState<{
     orderId: string;
     amountInr: number;
@@ -61,7 +56,7 @@ export function DigitalOrderForm({
 
   async function completeVerification(payload: {
     orderId: string;
-    mode: 'free' | 'razorpay' | 'demo';
+    mode: 'free' | 'razorpay' | 'stripe';
     razorpay_order_id?: string;
     razorpay_payment_id?: string;
     razorpay_signature?: string;
@@ -88,7 +83,6 @@ export function DigitalOrderForm({
     setBusy(true);
     setError(null);
     setPayoneerStep(null);
-    setDemoStep(null);
 
     try {
       const res = await fetch('/api/digital-products/checkout', {
@@ -108,12 +102,12 @@ export function DigitalOrderForm({
       }
 
       const info = data.data as {
-        mode: 'free' | 'razorpay' | 'stripe' | 'payoneer' | 'demo';
+        mode: 'free' | 'razorpay' | 'stripe' | 'payoneer';
         orderId: string;
         amountInr: number;
         amountPaise: number;
-        keyId?: string | null;
-        razorpayOrderId?: string | null;
+        keyId?: string;
+        razorpayOrderId?: string;
         stripeUrl?: string;
         payoneerEmail?: string;
       };
@@ -134,12 +128,6 @@ export function DigitalOrderForm({
 
       if (info.mode === 'stripe' && info.stripeUrl) {
         window.location.href = info.stripeUrl;
-        return;
-      }
-
-      if (info.mode === 'demo') {
-        const label = PAYMENT_OPTIONS.find((p) => p.id === paymentMethod)?.label || 'Card';
-        setDemoStep({ orderId: info.orderId, amountInr: info.amountInr, label });
         return;
       }
 
@@ -181,19 +169,6 @@ export function DigitalOrderForm({
       rzp.open();
     } catch {
       setError('Network error while starting payment. Please try again.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleDemoConfirm() {
-    if (!demoStep) return;
-    setBusy(true);
-    setError(null);
-    try {
-      await completeVerification({ orderId: demoStep.orderId, mode: 'demo' });
-    } catch {
-      setError('Could not complete test payment.');
     } finally {
       setBusy(false);
     }
@@ -263,48 +238,6 @@ export function DigitalOrderForm({
           >
             Choose Another Method
           </button>
-        </div>
-      ) : demoStep ? (
-        <div
-          style={{
-            padding: 18,
-            borderRadius: 'var(--radius-md)',
-            border: '1px solid var(--color-border)',
-            background: 'var(--color-bg-alt)',
-          }}
-        >
-          <div style={{ fontWeight: 700, marginBottom: 6 }}>
-            Test Payment Step ({demoStep.label})
-          </div>
-          <p
-            style={{
-              fontSize: '0.84rem',
-              color: 'var(--color-text-secondary)',
-              marginBottom: 14,
-            }}
-          >
-            Live gateway keys aren&apos;t set in this environment yet. Click below to simulate a
-            successful <strong>₹{demoStep.amountInr}</strong> payment, email confirmation, and
-            instant download link.
-          </p>
-          <div style={{ display: 'grid', gap: 8 }}>
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={busy}
-              onClick={handleDemoConfirm}
-            >
-              {busy ? 'Confirming Payment...' : `Pay ₹${demoStep.amountInr} & Complete Order →`}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={busy}
-              onClick={() => setDemoStep(null)}
-            >
-              Cancel
-            </button>
-          </div>
         </div>
       ) : (
         <form onSubmit={handleCheckout}>
@@ -378,7 +311,7 @@ export function DigitalOrderForm({
             disabled={busy}
           >
             {busy
-              ? 'Preparing Checkout...'
+              ? 'Connecting to Gateway...'
               : priceInr === 0
               ? 'Get Free Download →'
               : `Pay ₹${priceInr} with ${
