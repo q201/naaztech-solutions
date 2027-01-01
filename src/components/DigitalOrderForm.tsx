@@ -3,6 +3,15 @@
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
+type PaymentMethod = 'razorpay' | 'card' | 'stripe' | 'payoneer';
+
+const PAYMENT_OPTIONS: { id: PaymentMethod; label: string; sub: string; icon: string }[] = [
+  { id: 'razorpay', label: 'Razorpay', sub: 'UPI, NetBanking, Wallets', icon: '⚡' },
+  { id: 'card', label: 'Cards', sub: 'Credit / Debit Cards', icon: '💳' },
+  { id: 'stripe', label: 'Stripe', sub: 'International Cards', icon: '🌐' },
+  { id: 'payoneer', label: 'Payoneer', sub: 'Global Transfer / Invoice', icon: '🏦' },
+];
+
 declare global {
   interface Window {
     Razorpay?: new (options: Record<string, unknown>) => {
@@ -37,11 +46,18 @@ export function DigitalOrderForm({
   const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('razorpay');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [demoStep, setDemoStep] = useState<{
     orderId: string;
     amountInr: number;
+    label: string;
+  } | null>(null);
+  const [payoneerStep, setPayoneerStep] = useState<{
+    orderId: string;
+    amountInr: number;
+    payoneerEmail: string;
   } | null>(null);
 
   async function completeVerification(payload: {
@@ -72,6 +88,9 @@ export function DigitalOrderForm({
     e.preventDefault();
     setBusy(true);
     setError(null);
+    setPayoneerStep(null);
+    setDemoStep(null);
+
     try {
       const res = await fetch('/api/digital-products/checkout', {
         method: 'POST',
@@ -80,6 +99,7 @@ export function DigitalOrderForm({
           productId,
           buyerName: name.trim(),
           buyerEmail: email.trim(),
+          paymentMethod,
         }),
       });
       const data = await res.json();
@@ -89,12 +109,14 @@ export function DigitalOrderForm({
       }
 
       const info = data.data as {
-        mode: 'free' | 'razorpay' | 'demo';
+        mode: 'free' | 'razorpay' | 'stripe' | 'payoneer' | 'demo';
         orderId: string;
         amountInr: number;
         amountPaise: number;
-        keyId: string | null;
-        razorpayOrderId: string | null;
+        keyId?: string | null;
+        razorpayOrderId?: string | null;
+        stripeUrl?: string;
+        payoneerEmail?: string;
       };
 
       if (info.mode === 'free') {
@@ -102,8 +124,23 @@ export function DigitalOrderForm({
         return;
       }
 
+      if (info.mode === 'payoneer') {
+        setPayoneerStep({
+          orderId: info.orderId,
+          amountInr: info.amountInr,
+          payoneerEmail: info.payoneerEmail || 'support@naaztechsolutions.in',
+        });
+        return;
+      }
+
+      if (info.mode === 'stripe' && info.stripeUrl) {
+        window.location.href = info.stripeUrl;
+        return;
+      }
+
       if (info.mode === 'demo') {
-        setDemoStep({ orderId: info.orderId, amountInr: info.amountInr });
+        const label = PAYMENT_OPTIONS.find((p) => p.id === paymentMethod)?.label || 'Card';
+        setDemoStep({ orderId: info.orderId, amountInr: info.amountInr, label });
         return;
       }
 
@@ -124,6 +161,7 @@ export function DigitalOrderForm({
           name: name.trim(),
           email: email.trim(),
         },
+        method: paymentMethod === 'card' ? { card: true } : undefined,
         theme: { color: '#2563eb' },
         handler: async (response: {
           razorpay_order_id: string;
@@ -194,7 +232,41 @@ export function DigitalOrderForm({
         </div>
       )}
 
-      {demoStep ? (
+      {payoneerStep ? (
+        <div
+          style={{
+            padding: 18,
+            borderRadius: 'var(--radius-md)',
+            border: '1px solid #bfdbfe',
+            background: '#eff6ff',
+            color: '#1e3a8a',
+            fontSize: '0.86rem',
+            lineHeight: 1.6,
+          }}
+        >
+          <div style={{ fontWeight: 700, fontSize: '0.96rem', marginBottom: 6 }}>
+            🏦 Payoneer Order Created
+          </div>
+          <p style={{ marginBottom: 10 }}>
+            Order ID: <code>{payoneerStep.orderId}</code>
+            <br />
+            Amount: <strong>₹{payoneerStep.amountInr}</strong>
+            <br />
+            Payoneer Account: <strong>{payoneerStep.payoneerEmail}</strong>
+          </p>
+          <p style={{ marginBottom: 12 }}>
+            Confirmation email has been sent to <strong>{email}</strong>. Once your Payoneer
+            transfer is verified, your instant download link will be emailed automatically.
+          </p>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => setPayoneerStep(null)}
+          >
+            Choose Another Method
+          </button>
+        </div>
+      ) : demoStep ? (
         <div
           style={{
             padding: 18,
@@ -203,9 +275,17 @@ export function DigitalOrderForm({
             background: 'var(--color-bg-alt)',
           }}
         >
-          <div style={{ fontWeight: 700, marginBottom: 6 }}>Test Payment Step (Demo Mode)</div>
-          <p style={{ fontSize: '0.84rem', color: 'var(--color-text-secondary)', marginBottom: 14 }}>
-            Razorpay keys aren&apos;t set in this environment yet. Click below to simulate a
+          <div style={{ fontWeight: 700, marginBottom: 6 }}>
+            Test Payment Step ({demoStep.label})
+          </div>
+          <p
+            style={{
+              fontSize: '0.84rem',
+              color: 'var(--color-text-secondary)',
+              marginBottom: 14,
+            }}
+          >
+            Live gateway keys aren&apos;t set in this environment yet. Click below to simulate a
             successful <strong>₹{demoStep.amountInr}</strong> payment, email confirmation, and
             instant download link.
           </p>
@@ -257,6 +337,42 @@ export function DigitalOrderForm({
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
+
+          {priceInr > 0 && (
+            <div className="form-group">
+              <label className="form-label">Select Payment Method</label>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                {PAYMENT_OPTIONS.map((opt) => {
+                  const active = paymentMethod === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setPaymentMethod(opt.id)}
+                      style={{
+                        textAlign: 'left',
+                        padding: '10px 12px',
+                        borderRadius: 'var(--radius-sm)',
+                        border: active
+                          ? '2px solid var(--color-accent)'
+                          : '1px solid var(--color-border)',
+                        background: active ? 'var(--color-accent-light)' : 'transparent',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <div style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--color-text)' }}>
+                        {opt.icon} {opt.label}
+                      </div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
+                        {opt.sub}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <button
             type="submit"
             className="btn btn-primary"
@@ -267,7 +383,9 @@ export function DigitalOrderForm({
               ? 'Preparing Checkout...'
               : priceInr === 0
               ? 'Get Free Download →'
-              : `Proceed to Pay ₹${priceInr} →`}
+              : `Pay ₹${priceInr} with ${
+                  PAYMENT_OPTIONS.find((p) => p.id === paymentMethod)?.label
+                } →`}
           </button>
         </form>
       )}
@@ -283,7 +401,7 @@ export function DigitalOrderForm({
           gap: 6,
         }}
       >
-        <div>✓ Secure UPI / Card / NetBanking checkout</div>
+        <div>✓ Razorpay, Cards, Stripe &amp; Payoneer supported</div>
         <div>✓ Confirmation email sent instantly with download link</div>
         <div>✓ Support: support@naaztechsolutions.in</div>
       </div>
