@@ -66,6 +66,51 @@ export async function notifyInquiry({
   ]);
 }
 
+export async function notifyDigitalOrderPaid({
+  buyerName,
+  buyerEmail,
+  productTitle,
+  amountInr,
+  orderId,
+  downloadLink,
+}: {
+  buyerName: string;
+  buyerEmail: string;
+  productTitle: string;
+  amountInr: number;
+  orderId: string;
+  downloadLink: string;
+}) {
+  const priceLabel = amountInr === 0 ? 'Free' : `₹${amountInr}`;
+  await Promise.allSettled([
+    sendEmail({
+      to: buyerEmail,
+      subject: `Payment Confirmed — Download ${productTitle}`,
+      html: `
+        <div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:0 auto;color:#0f172a">
+          <h2 style="margin-bottom:8px">Thank you for your purchase, ${buyerName}!</h2>
+          <p style="color:#475569">Your payment for <strong>${productTitle}</strong> (${priceLabel}) is confirmed.</p>
+          <p style="margin:24px 0">
+            <a href="${downloadLink}" style="background:#2563eb;color:#ffffff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block">
+              Download Your Product →
+            </a>
+          </p>
+          <p style="font-size:13px;color:#64748b">
+            <strong>Order ID:</strong> <code>${orderId}</code><br/>
+            This personal download link is valid for up to 5 downloads. If you need help, reply or email support@naaztechsolutions.in.
+          </p>
+          <p style="font-size:13px;color:#64748b">— NaazTech Solutions Team</p>
+        </div>
+      `,
+    }),
+    sendEmail({
+      to: ADMIN_ALERT_EMAIL,
+      subject: `[Paid Digital Order] ${productTitle} (${priceLabel})`,
+      html: `<p><strong>Buyer:</strong> ${buyerName} (${buyerEmail})</p><p><strong>Product:</strong> ${productTitle}</p><p><strong>Amount:</strong> ${priceLabel}</p><p><strong>Order ID:</strong> ${orderId}</p><p><strong>Download Link:</strong> <a href="${downloadLink}">${downloadLink}</a></p>`,
+    }),
+  ]);
+}
+
 export async function notifyDigitalOrder({
   buyerName,
   buyerEmail,
