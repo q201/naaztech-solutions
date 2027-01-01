@@ -24,3 +24,13 @@ services:
         sync: false
       - key: NEXT_PUBLIC_GTM_ID
         value: GTM-K4DTGMGH
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: PAYONEER_EMAIL
+        value: support@naaztechsolutions.in
