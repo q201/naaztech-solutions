@@ -6,10 +6,11 @@ import { notifyDigitalOrderPaid } from '@/lib/email';
 
 const verifySchema = z.object({
   orderId: z.string().trim().min(1),
-  mode: z.enum(['free', 'razorpay', 'demo']),
+  mode: z.enum(['free', 'razorpay', 'stripe']),
   razorpay_order_id: z.string().optional(),
   razorpay_payment_id: z.string().optional(),
   razorpay_signature: z.string().optional(),
+  stripe_session_id: z.string().optional(),
 });
 
 export async function POST(req: Request) {
@@ -59,15 +60,39 @@ export async function POST(req: Request) {
         );
       }
       finalPaymentId = razorpay_payment_id;
-    } else if (parsed.data.mode === 'demo') {
-      // Only allow demo completion when live Razorpay keys are not configured
-      if (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) {
+    } else if (parsed.data.mode === 'stripe') {
+      const stripeKey = process.env.STRIPE_SECRET_KEY;
+      const sessionId = parsed.data.stripe_session_id || order.paymentId;
+      if (!stripeKey || !sessionId) {
         return NextResponse.json(
-          { success: false, message: 'Demo mode disabled when live Razorpay is active.' },
-          { status: 403 }
+          { success: false, message: 'Missing Stripe verification details.' },
+          { status: 400 }
         );
       }
-      finalPaymentId = `demo_${Date.now()}`;
+
+      const stripeRes = await fetch(
+        `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+        { headers: { Authorization: `Bearer ${stripeKey}` } }
+      );
+      if (!stripeRes.ok) {
+        return NextResponse.json(
+          { success: false, message: 'Could not verify Stripe session.' },
+          { status: 502 }
+        );
+      }
+      const session = (await stripeRes.json()) as { payment_status?: string; id: string };
+      if (session.payment_status !== 'paid') {
+        return NextResponse.json(
+          { success: false, message: 'Stripe payment has not completed yet.' },
+          { status: 400 }
+        );
+      }
+      finalPaymentId = session.id;
+    } else if (order.amountInr > 0) {
+      return NextResponse.json(
+        { success: false, message: 'Paid orders require gateway verification.' },
+        { status: 400 }
+      );
     }
 
     const updated = await prisma.digitalOrder.update({
@@ -78,23 +103,25 @@ export async function POST(req: Request) {
       },
     });
 
-    await prisma.digitalProduct.update({
-      where: { id: order.productId },
-      data: { downloadsCount: { increment: 1 } },
-    });
+    if (order.status !== 'paid') {
+      await prisma.digitalProduct.update({
+        where: { id: order.productId },
+        data: { downloadsCount: { increment: 1 } },
+      });
 
-    const origin =
-      process.env.NEXTAUTH_URL || new URL(req.url).origin || 'https://naaztechsolutions.in';
-    const downloadLink = `${origin}/api/digital-products/download/${updated.downloadToken}`;
+      const origin =
+        process.env.NEXTAUTH_URL || new URL(req.url).origin || 'https://naaztechsolutions.in';
+      const downloadLink = `${origin}/api/digital-products/download/${updated.downloadToken}`;
 
-    await notifyDigitalOrderPaid({
-      buyerName: updated.buyerName,
-      buyerEmail: updated.buyerEmail,
-      productTitle: order.product.title,
-      amountInr: updated.amountInr,
-      orderId: updated.id,
-      downloadLink,
-    });
+      await notifyDigitalOrderPaid({
+        buyerName: updated.buyerName,
+        buyerEmail: updated.buyerEmail,
+        productTitle: order.product.title,
+        amountInr: updated.amountInr,
+        orderId: updated.id,
+        downloadLink,
+      });
+    }
 
     return NextResponse.json({
       success: true,

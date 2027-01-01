@@ -94,37 +94,34 @@ export async function POST(req: Request) {
       });
     }
 
-    // ---- STRIPE ----
+    // ---- STRIPE (supports both sk_test_... and sk_live_... identically) ----
     if (method === 'stripe') {
       const stripeKey = process.env.STRIPE_SECRET_KEY;
+      if (!stripeKey) {
+        return NextResponse.json(
+          {
+            success: false,
+            message:
+              'Stripe is not configured yet. Add STRIPE_SECRET_KEY (test or live key) to your environment variables.',
+          },
+          { status: 503 }
+        );
+      }
+
       const order = await prisma.digitalOrder.create({
         data: {
           productId: product.id,
           buyerName: parsed.data.buyerName,
           buyerEmail: parsed.data.buyerEmail.toLowerCase(),
           amountInr: product.priceInr,
-          paymentProvider: stripeKey ? 'stripe' : 'demo',
+          paymentProvider: 'stripe',
           status: 'pending',
         },
       });
 
-      if (!stripeKey) {
-        return NextResponse.json({
-          success: true,
-          data: {
-            mode: 'demo',
-            paymentMethod: 'stripe',
-            orderId: order.id,
-            amountInr: product.priceInr,
-            amountPaise: product.priceInr * 100,
-            productTitle: product.title,
-          },
-        });
-      }
-
       const successUrl = `${origin}/digital-products/thank-you?order=${encodeURIComponent(
         order.id
-      )}&token=${encodeURIComponent(order.downloadToken)}&provider=stripe`;
+      )}&token=${encodeURIComponent(order.downloadToken)}&provider=stripe&session_id={CHECKOUT_SESSION_ID}`;
       const cancelUrl = `${origin}/digital-products/${encodeURIComponent(product.slug)}`;
 
       const form = new URLSearchParams({
@@ -151,7 +148,7 @@ export async function POST(req: Request) {
       if (!stripeRes.ok) {
         console.error('Stripe checkout error:', await stripeRes.text());
         return NextResponse.json(
-          { success: false, message: 'Stripe checkout failed. Please try another method.' },
+          { success: false, message: 'Stripe checkout failed. Please verify your Stripe key.' },
           { status: 502 }
         );
       }
@@ -174,53 +171,56 @@ export async function POST(req: Request) {
       });
     }
 
-    // ---- RAZORPAY / CARDS ----
+    // ---- RAZORPAY (supports both rzp_test_... and rzp_live_... identically) ----
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
-    const useRazorpay = Boolean(keyId && keySecret);
-
-    let razorpayOrderId: string | null = null;
-    if (useRazorpay) {
-      const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
-      const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
-        method: 'POST',
-        headers: {
-          Authorization: `Basic ${auth}`,
-          'Content-Type': 'application/json',
+    if (!keyId || !keySecret) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            'Razorpay is not configured yet. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET (test or live keys) to your environment variables.',
         },
-        body: JSON.stringify({
-          amount: product.priceInr * 100,
-          currency: 'INR',
-          receipt: `dp_${Date.now()}`,
-          notes: {
-            productId: product.id,
-            productSlug: product.slug,
-            buyerEmail: parsed.data.buyerEmail.toLowerCase(),
-            preferredMethod: method,
-          },
-        }),
-      });
-
-      if (!rzpRes.ok) {
-        console.error('Razorpay order creation failed:', await rzpRes.text());
-        return NextResponse.json(
-          { success: false, message: 'Payment gateway error. Please try again.' },
-          { status: 502 }
-        );
-      }
-
-      const rzpOrder = (await rzpRes.json()) as { id: string };
-      razorpayOrderId = rzpOrder.id;
+        { status: 503 }
+      );
     }
 
+    const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
+    const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+      method: 'POST',
+      headers: {
+        Authorization: `Basic ${auth}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        amount: product.priceInr * 100,
+        currency: 'INR',
+        receipt: `dp_${Date.now()}`,
+        notes: {
+          productId: product.id,
+          productSlug: product.slug,
+          buyerEmail: parsed.data.buyerEmail.toLowerCase(),
+        },
+      }),
+    });
+
+    if (!rzpRes.ok) {
+      console.error('Razorpay order creation failed:', await rzpRes.text());
+      return NextResponse.json(
+        { success: false, message: 'Razorpay order creation failed. Please verify your keys.' },
+        { status: 502 }
+      );
+    }
+
+    const rzpOrder = (await rzpRes.json()) as { id: string };
     const order = await prisma.digitalOrder.create({
       data: {
         productId: product.id,
         buyerName: parsed.data.buyerName,
         buyerEmail: parsed.data.buyerEmail.toLowerCase(),
         amountInr: product.priceInr,
-        paymentProvider: useRazorpay ? 'razorpay' : 'demo',
-        paymentId: razorpayOrderId,
+        paymentProvider: 'razorpay',
+        paymentId: rzpOrder.id,
         status: 'pending',
       },
     });
@@ -228,14 +228,13 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       data: {
-        mode: useRazorpay ? 'razorpay' : 'demo',
-        paymentMethod: method,
+        mode: 'razorpay',
         orderId: order.id,
         amountInr: product.priceInr,
         amountPaise: product.priceInr * 100,
         productTitle: product.title,
-        keyId: useRazorpay ? keyId : null,
-        razorpayOrderId,
+        keyId,
+        razorpayOrderId: rzpOrder.id,
       },
     });
   } catch (err) {
