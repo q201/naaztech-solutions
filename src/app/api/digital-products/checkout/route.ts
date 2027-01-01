@@ -7,7 +7,7 @@ const checkoutSchema = z.object({
   productId: z.string().trim().min(1),
   buyerName: z.string().trim().min(2, 'Please enter your full name.').max(120),
   buyerEmail: z.string().trim().email('Please enter a valid email address.'),
-  paymentMethod: z.enum(['razorpay', 'card', 'stripe', 'payoneer']).optional(),
+  paymentMethod: z.enum(['razorpay', 'stripe', 'payoneer']).optional(),
 });
 
 export async function POST(req: Request) {

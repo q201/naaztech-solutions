@@ -3,11 +3,10 @@
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
-type PaymentMethod = 'razorpay' | 'card' | 'stripe' | 'payoneer';
+type PaymentMethod = 'razorpay' | 'stripe' | 'payoneer';
 
 const PAYMENT_OPTIONS: { id: PaymentMethod; label: string; sub: string; icon: string }[] = [
-  { id: 'razorpay', label: 'Razorpay', sub: 'UPI, NetBanking, Wallets', icon: '⚡' },
-  { id: 'card', label: 'Cards', sub: 'Credit / Debit Cards', icon: '💳' },
+  { id: 'razorpay', label: 'Razorpay', sub: 'UPI, Cards, NetBanking', icon: '⚡' },
   { id: 'stripe', label: 'Stripe', sub: 'International Cards', icon: '🌐' },
   { id: 'payoneer', label: 'Payoneer', sub: 'Global Transfer / Invoice', icon: '🏦' },
 ];
@@ -161,7 +160,6 @@ export function DigitalOrderForm({
           name: name.trim(),
           email: email.trim(),
         },
-        method: paymentMethod === 'card' ? { card: true } : undefined,
         theme: { color: '#2563eb' },
         handler: async (response: {
           razorpay_order_id: string;
@@ -341,7 +339,7 @@ export function DigitalOrderForm({
           {priceInr > 0 && (
             <div className="form-group">
               <label className="form-label">Select Payment Method</label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div style={{ display: 'grid', gap: 8 }}>
                 {PAYMENT_OPTIONS.map((opt) => {
                   const active = paymentMethod === opt.id;
                   return (
@@ -401,7 +399,7 @@ export function DigitalOrderForm({
           gap: 6,
         }}
       >
-        <div>✓ Razorpay, Cards, Stripe &amp; Payoneer supported</div>
+        <div>✓ Secure checkout via Razorpay, Stripe &amp; Payoneer</div>
         <div>✓ Confirmation email sent instantly with download link</div>
         <div>✓ Support: support@naaztechsolutions.in</div>
       </div>
