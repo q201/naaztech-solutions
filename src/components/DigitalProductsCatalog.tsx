@@ -32,69 +32,162 @@ export function DigitalProductsCatalog({
   categories,
   products,
   initialCategory = 'all',
+  initialTotal,
 }: {
   categories: StoreCategory[];
   products: StoreProduct[];
   initialCategory?: string;
+  initialTotal?: number;
 }) {
+  const PAGE_SIZE = 6;
+  const [items, setItems] = useState<StoreProduct[]>(products);
+  const [total, setTotal] = useState<number>(initialTotal ?? products.length);
+  const [page, setPage] = useState<number>(1);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const filtered = products.filter((p) => {
-    const matchesCat =
-      selectedCategory === 'all' || p.categoryRel?.slug === selectedCategory;
-    const q = search.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      p.title.toLowerCase().includes(q) ||
-      p.tagline.toLowerCase().includes(q) ||
-      p.format.toLowerCase().includes(q) ||
-      (p.categoryRel?.name || '').toLowerCase().includes(q);
-    return matchesCat && matchesQuery;
-  });
+  async function fetchProducts(opts: {
+    nextCategory: string;
+    nextSearch: string;
+    nextPage: number;
+    append: boolean;
+  }) {
+    setLoading(true);
+    try {
+      const qs = new URLSearchParams({
+        category: opts.nextCategory,
+        q: opts.nextSearch.trim(),
+        page: String(opts.nextPage),
+        limit: String(PAGE_SIZE),
+      });
+      const res = await fetch(`/api/digital-products?${qs.toString()}`);
+      const data = await res.json();
+      if (!data.success) return;
+      setItems((prev) => (opts.append ? [...prev, ...data.data] : data.data));
+      setTotal(data.total ?? 0);
+      setPage(opts.nextPage);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const totalAll = categories.reduce((sum, c) => sum + c.productCount, 0) || total;
+  const hasMore = items.length < total;
+  const remaining = Math.max(0, total - items.length);
 
   return (
     <div>
-      {/* Search + Category Filter Pills */}
+      {/* Search + Category Dropdown Toolbar */}
       <div
         style={{
           display: 'flex',
-          justifyContent: 'center',
-          marginBottom: 20,
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 14,
+          marginBottom: 28,
         }}
       >
-        <input
-          type="search"
-          className="form-input"
-          style={{ maxWidth: 440, borderRadius: 999, padding: '12px 20px' }}
-          placeholder="Search eBooks, PPT decks, Reels bundles, templates..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
-
-      <div className="filter-bar" style={{ marginBottom: 36, flexWrap: 'wrap' }}>
-        <button
-          type="button"
-          className={`filter-pill${selectedCategory === 'all' ? ' active' : ''}`}
-          onClick={() => setSelectedCategory('all')}
-        >
-          All Products ({products.length})
-        </button>
-        {categories.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            className={`filter-pill${selectedCategory === cat.slug ? ' active' : ''}`}
-            onClick={() => setSelectedCategory(cat.slug)}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <label
+            htmlFor="digital-category-select"
+            style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-secondary)' }}
           >
-            {cat.icon} {cat.name} ({cat.productCount})
+            Category:
+          </label>
+          <select
+            id="digital-category-select"
+            className="form-select"
+            style={{ minWidth: 230, width: 'auto' }}
+            value={selectedCategory}
+            onChange={(e) => {
+              const nextCat = e.target.value;
+              setSelectedCategory(nextCat);
+              void fetchProducts({
+                nextCategory: nextCat,
+                nextSearch: search,
+                nextPage: 1,
+                append: false,
+              });
+            }}
+          >
+            <option value="all">All Products ({totalAll})</option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.slug}>
+                {cat.icon} {cat.name} ({cat.productCount})
+              </option>
+            ))}
+          </select>
+          {selectedCategory !== 'all' && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('all');
+                void fetchProducts({
+                  nextCategory: 'all',
+                  nextSearch: search,
+                  nextPage: 1,
+                  append: false,
+                });
+              }}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                fontSize: '0.85rem',
+                color: 'var(--color-accent)',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Clear ×
+            </button>
+          )}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void fetchProducts({
+              nextCategory: selectedCategory,
+              nextSearch: search,
+              nextPage: 1,
+              append: false,
+            });
+          }}
+          style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}
+        >
+          <input
+            type="search"
+            className="form-input"
+            style={{ width: 250, maxWidth: '100%', padding: '9px 14px' }}
+            placeholder="Search products..."
+            value={search}
+            onChange={(e) => {
+              const val = e.target.value;
+              setSearch(val);
+              if (val === '') {
+                void fetchProducts({
+                  nextCategory: selectedCategory,
+                  nextSearch: '',
+                  nextPage: 1,
+                  append: false,
+                });
+              }
+            }}
+          />
+          <button type="submit" className="btn btn-secondary btn-sm" disabled={loading}>
+            Search
           </button>
-        ))}
+          <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', margin: 0 }}>
+            Showing {items.length} of {total}
+          </p>
+        </form>
       </div>
 
       {/* Product Grid */}
-      {filtered.length === 0 ? (
+      {items.length === 0 && !loading ? (
         <div
           className="contact-form-card"
           style={{ textAlign: 'center', padding: 48, maxWidth: 560, margin: '0 auto' }}
@@ -112,14 +205,21 @@ export function DigitalProductsCatalog({
             onClick={() => {
               setSelectedCategory('all');
               setSearch('');
+              void fetchProducts({
+                nextCategory: 'all',
+                nextSearch: '',
+                nextPage: 1,
+                append: false,
+              });
             }}
           >
             Reset Filters
           </button>
         </div>
       ) : (
-        <div className="grid-3" style={{ gap: 24 }}>
-          {filtered.map((p) => {
+        <>
+        <div className="grid-3" style={{ gap: 24, opacity: loading && items.length === 0 ? 0.6 : 1 }}>
+          {items.map((p) => {
             const discountPct =
               p.compareAtPriceInr && p.compareAtPriceInr > p.priceInr
                 ? Math.round(((p.compareAtPriceInr - p.priceInr) / p.compareAtPriceInr) * 100)
@@ -256,6 +356,27 @@ export function DigitalProductsCatalog({
             );
           })}
         </div>
+
+        {hasMore && (
+          <div style={{ textAlign: 'center', marginTop: 36 }}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-lg"
+              disabled={loading}
+              onClick={() =>
+                void fetchProducts({
+                  nextCategory: selectedCategory,
+                  nextSearch: search,
+                  nextPage: page + 1,
+                  append: true,
+                })
+              }
+            >
+              {loading ? 'Loading...' : `Load More Products (${remaining} remaining)`}
+            </button>
+          </div>
+        )}
+        </>
       )}
     </div>
   );
