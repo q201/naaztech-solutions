@@ -271,7 +271,34 @@ export function DigitalOrderForm({
 
           {priceInr > 0 && (
             <div className="form-group">
-              <label className="form-label">Select Payment Method</label>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 8,
+                  marginBottom: 8,
+                }}
+              >
+                <label className="form-label" style={{ marginBottom: 0 }}>
+                  Select Payment Method
+                </label>
+                <span
+                  style={{
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    padding: '3px 8px',
+                    borderRadius: 999,
+                    background: '#fef3c7',
+                    color: '#92400e',
+                    border: '1px solid #fcd34d',
+                  }}
+                >
+                  Coming Soon
+                </span>
+              </div>
               <div style={{ display: 'grid', gap: 8 }}>
                 {PAYMENT_OPTIONS.map((opt) => {
                   const active = paymentMethod === opt.id;
