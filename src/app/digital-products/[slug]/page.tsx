@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { detectCountryCode } from '@/lib/geo';
 import { DigitalOrderForm } from '@/components/DigitalOrderForm';
 
 export const dynamic = 'force-dynamic';
@@ -12,6 +16,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const [hdrs, session] = await Promise.all([headers(), getServerSession(authOptions)]);
+  const initialCountry = detectCountryCode(hdrs);
   const product = await prisma.digitalProduct.findFirst({ where: { slug, published: true } });
   if (!product) return { title: 'Product Not Found — NaazTech Solutions' };
   return {
@@ -39,6 +45,8 @@ export default async function DigitalProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const [hdrs, session] = await Promise.all([headers(), getServerSession(authOptions)]);
+  const initialCountry = detectCountryCode(hdrs);
   const product = await prisma.digitalProduct.findFirst({
     where: { slug, published: true },
     include: { categoryRel: { select: { id: true, slug: true, name: true, icon: true } } },
@@ -46,11 +54,13 @@ export default async function DigitalProductDetailPage({
 
   if (!product) notFound();
 
+  const isIndia = initialCountry.trim().toUpperCase() === 'IN';
+  const activePrice = isIndia ? product.priceInr : product.priceUsd;
+  const activeCompare = isIndia ? product.compareAtPriceInr : product.compareAtPriceUsd;
+  const currencySymbol = isIndia ? '₹' : '$';
   const discountPct =
-    product.compareAtPriceInr && product.compareAtPriceInr > product.priceInr
-      ? Math.round(
-          ((product.compareAtPriceInr - product.priceInr) / product.compareAtPriceInr) * 100
-        )
+    activeCompare && activeCompare > activePrice
+      ? Math.round(((activeCompare - activePrice) / activeCompare) * 100)
       : 0;
 
   const productJsonLd = {
@@ -177,9 +187,9 @@ export default async function DigitalProductDetailPage({
               }}
             >
               <strong style={{ fontSize: '2rem', color: 'var(--color-text)' }}>
-                {product.priceInr === 0 ? 'Free' : `₹${product.priceInr}`}
+                {activePrice === 0 ? 'Free' : `${currencySymbol}${activePrice}`}
               </strong>
-              {product.compareAtPriceInr && product.compareAtPriceInr > product.priceInr && (
+              {activeCompare && activeCompare > activePrice && (
                 <span
                   style={{
                     fontSize: '1.1rem',
@@ -187,7 +197,8 @@ export default async function DigitalProductDetailPage({
                     textDecoration: 'line-through',
                   }}
                 >
-                  ₹{product.compareAtPriceInr}
+                  {currencySymbol}
+                  {activeCompare}
                 </span>
               )}
             </div>
@@ -249,6 +260,10 @@ export default async function DigitalProductDetailPage({
             productId={product.id}
             productTitle={product.title}
             priceInr={product.priceInr}
+            priceUsd={product.priceUsd}
+            initialCountry={initialCountry}
+            initialName={session?.user?.name || ''}
+            initialEmail={session?.user?.email || ''}
           />
         </div>
       </div>

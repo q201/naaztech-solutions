@@ -2,13 +2,30 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { notifyDigitalOrder } from '@/lib/email';
+import { detectCountryCode, isIndiaCountry } from '@/lib/geo';
 
 const checkoutSchema = z.object({
   productId: z.string().trim().min(1),
   buyerName: z.string().trim().min(2, 'Please enter your full name.').max(120),
   buyerEmail: z.string().trim().email('Please enter a valid email address.'),
-  paymentMethod: z.enum(['razorpay', 'stripe', 'payoneer']).optional(),
+  country: z.string().trim().max(10).optional(),
+  paymentMethod: z.enum(['razorpay', 'wise', 'skydo', 'payoneer']).optional(),
 });
+
+const INTERNATIONAL_PROVIDERS = {
+  wise: {
+    label: 'Wise',
+    envKey: 'WISE_EMAIL',
+  },
+  skydo: {
+    label: 'Skydo',
+    envKey: 'SKYDO_EMAIL',
+  },
+  payoneer: {
+    label: 'Payoneer',
+    envKey: 'PAYONEER_EMAIL',
+  },
+} as const;
 
 export async function POST(req: Request) {
   try {
@@ -31,10 +48,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const method = parsed.data.paymentMethod || 'razorpay';
     const isFree = product.priceInr === 0;
-    const origin =
-      process.env.NEXTAUTH_URL || new URL(req.url).origin || 'https://naaztechsolutions.in';
+    const effectiveCountry = parsed.data.country || detectCountryCode(req.headers);
+    const isIndia = isIndiaCountry(effectiveCountry);
+    const method = parsed.data.paymentMethod || (isIndia ? 'razorpay' : 'wise');
 
     if (isFree) {
       const order = await prisma.digitalOrder.create({
@@ -43,6 +60,8 @@ export async function POST(req: Request) {
           buyerName: parsed.data.buyerName,
           buyerEmail: parsed.data.buyerEmail.toLowerCase(),
           amountInr: 0,
+          amountUsd: 0,
+          currency: isIndia ? 'INR' : 'USD',
           paymentProvider: 'free',
           status: 'paid',
         },
@@ -60,118 +79,70 @@ export async function POST(req: Request) {
       });
     }
 
-    // ---- PAYONEER ----
-    if (method === 'payoneer') {
-      const payoneerEmail = process.env.PAYONEER_EMAIL || 'support@naaztechsolutions.in';
+    // Enforce geo-based payment rules:
+    // - India (IN): Razorpay only
+    // - International (non-IN): Wise, Skydo, or Payoneer
+    if (isIndia && method !== 'razorpay') {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'For customers in India, please pay using Razorpay (UPI, Cards, NetBanking).',
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!isIndia && method === 'razorpay') {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'For international customers, please pay using Wise, Skydo, or Payoneer.',
+        },
+        { status: 400 }
+      );
+    }
+
+    // ---- INTERNATIONAL: WISE / SKYDO / PAYONEER ----
+    if (method === 'wise' || method === 'skydo' || method === 'payoneer') {
+      const provider = INTERNATIONAL_PROVIDERS[method];
+      const paymentEmail = process.env[provider.envKey] || 'support@naaztechsolutions.in';
       const order = await prisma.digitalOrder.create({
         data: {
           productId: product.id,
           buyerName: parsed.data.buyerName,
           buyerEmail: parsed.data.buyerEmail.toLowerCase(),
           amountInr: product.priceInr,
-          paymentProvider: 'payoneer',
+          amountUsd: product.priceUsd,
+          currency: 'USD',
+          paymentProvider: method,
           status: 'pending',
         },
       });
       await notifyDigitalOrder({
         buyerName: order.buyerName,
         buyerEmail: order.buyerEmail,
-        productTitle: `${product.title} (Payoneer)`,
+        productTitle: `${product.title} (${provider.label} — $${product.priceUsd} USD)`,
         amountInr: order.amountInr,
         orderId: order.id,
       });
       return NextResponse.json({
         success: true,
         data: {
-          mode: 'payoneer',
+          mode: method,
           orderId: order.id,
           downloadToken: order.downloadToken,
           amountInr: product.priceInr,
+          amountUsd: product.priceUsd,
+          currency: 'USD',
           amountPaise: product.priceInr * 100,
           productTitle: product.title,
-          payoneerEmail,
+          paymentEmail,
+          providerLabel: provider.label,
         },
       });
     }
 
-    // ---- STRIPE (supports both sk_test_... and sk_live_... identically) ----
-    if (method === 'stripe') {
-      const stripeKey = process.env.STRIPE_SECRET_KEY;
-      if (!stripeKey) {
-        return NextResponse.json(
-          {
-            success: false,
-            message:
-              'Stripe is not configured yet. Add STRIPE_SECRET_KEY (test or live key) to your environment variables.',
-          },
-          { status: 503 }
-        );
-      }
-
-      const order = await prisma.digitalOrder.create({
-        data: {
-          productId: product.id,
-          buyerName: parsed.data.buyerName,
-          buyerEmail: parsed.data.buyerEmail.toLowerCase(),
-          amountInr: product.priceInr,
-          paymentProvider: 'stripe',
-          status: 'pending',
-        },
-      });
-
-      const successUrl = `${origin}/digital-products/thank-you?order=${encodeURIComponent(
-        order.id
-      )}&token=${encodeURIComponent(order.downloadToken)}&provider=stripe&session_id={CHECKOUT_SESSION_ID}`;
-      const cancelUrl = `${origin}/digital-products/${encodeURIComponent(product.slug)}`;
-
-      const form = new URLSearchParams({
-        mode: 'payment',
-        success_url: successUrl,
-        cancel_url: cancelUrl,
-        customer_email: order.buyerEmail,
-        'line_items[0][quantity]': '1',
-        'line_items[0][price_data][currency]': 'inr',
-        'line_items[0][price_data][unit_amount]': String(product.priceInr * 100),
-        'line_items[0][price_data][product_data][name]': product.title,
-        'metadata[orderId]': order.id,
-      });
-
-      const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${stripeKey}`,
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: form.toString(),
-      });
-
-      if (!stripeRes.ok) {
-        console.error('Stripe checkout error:', await stripeRes.text());
-        return NextResponse.json(
-          { success: false, message: 'Stripe checkout failed. Please verify your Stripe key.' },
-          { status: 502 }
-        );
-      }
-
-      const session = (await stripeRes.json()) as { id: string; url: string };
-      await prisma.digitalOrder.update({
-        where: { id: order.id },
-        data: { paymentId: session.id },
-      });
-
-      return NextResponse.json({
-        success: true,
-        data: {
-          mode: 'stripe',
-          orderId: order.id,
-          stripeUrl: session.url,
-          amountInr: product.priceInr,
-          productTitle: product.title,
-        },
-      });
-    }
-
-    // ---- RAZORPAY (supports both rzp_test_... and rzp_live_... identically) ----
+    // ---- INDIA: RAZORPAY (supports both rzp_test_... and rzp_live_... identically) ----
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
     if (!keyId || !keySecret) {
@@ -219,6 +190,8 @@ export async function POST(req: Request) {
         buyerName: parsed.data.buyerName,
         buyerEmail: parsed.data.buyerEmail.toLowerCase(),
         amountInr: product.priceInr,
+        amountUsd: product.priceUsd,
+        currency: 'INR',
         paymentProvider: 'razorpay',
         paymentId: rzpOrder.id,
         status: 'pending',
@@ -231,6 +204,8 @@ export async function POST(req: Request) {
         mode: 'razorpay',
         orderId: order.id,
         amountInr: product.priceInr,
+        amountUsd: product.priceUsd,
+        currency: 'INR',
         amountPaise: product.priceInr * 100,
         productTitle: product.title,
         keyId,

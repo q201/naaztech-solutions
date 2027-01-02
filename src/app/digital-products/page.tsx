@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
+import { detectCountryCode } from '@/lib/geo';
 import { DigitalProductsCatalog } from '@/components/DigitalProductsCatalog';
 
 export const dynamic = 'force-dynamic';
@@ -29,6 +31,7 @@ export const metadata: Metadata = {
 const PAGE_SIZE = 6;
 
 export default async function DigitalProductsPage() {
+  const initialCountry = detectCountryCode(await headers());
   const [categories, totalProducts, products] = await Promise.all([
     prisma.digitalProductCategory.findMany({
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
@@ -63,6 +66,8 @@ export default async function DigitalProductsPage() {
     tagline: p.tagline,
     priceInr: p.priceInr,
     compareAtPriceInr: p.compareAtPriceInr,
+    priceUsd: p.priceUsd,
+    compareAtPriceUsd: p.compareAtPriceUsd,
     format: p.format,
     fileSize: p.fileSize,
     coverIcon: p.coverIcon,
@@ -115,6 +120,7 @@ export default async function DigitalProductsPage() {
           categories={storeCategories}
           products={storeProducts}
           initialTotal={totalProducts}
+          initialCountry={initialCountry}
         />
 
         {/* Custom Bundle CTA */}

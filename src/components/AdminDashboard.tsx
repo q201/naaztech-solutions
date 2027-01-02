@@ -9,6 +9,7 @@ import {
   type AdminDigitalOrder,
   type AdminDigitalProduct,
 } from './DigitalProductsAdmin';
+import { TrendsAdminPanel } from './TrendsAdmin';
 
 type Tab =
   | 'overview'
@@ -18,6 +19,7 @@ type Tab =
   | 'digital-products'
   | 'digital-categories'
   | 'digital-orders'
+  | 'trends'
   | 'messages'
   | 'orders'
   | 'users';
@@ -164,6 +166,10 @@ const TAB_META: Record<Tab, { title: string; subtitle: string }> = {
   'digital-orders': {
     title: 'Digital Orders',
     subtitle: 'Review and fulfill digital product orders',
+  },
+  trends: {
+    title: 'Trends Hub',
+    subtitle: 'Import Google Trends US/India CSV exports for /trends',
   },
   messages: { title: 'Messages', subtitle: 'Review and track customer contact inquiries' },
   orders: { title: 'Orders & Quotes', subtitle: 'Create, update, and track client engagements' },
@@ -666,6 +672,11 @@ export function AdminDashboard({
           icon: '💳',
           label: 'Digital Orders',
           count: digitalOrders.length,
+        },
+        {
+          id: 'trends',
+          icon: '📈',
+          label: 'Trends Hub',
         },
       ],
     },
@@ -1540,6 +1551,9 @@ export function AdminDashboard({
               flash={flash}
             />
           )}
+
+          {/* ========== TRENDS HUB CSV IMPORT ========== */}
+          {tab === 'trends' && <TrendsAdminPanel flash={flash} />}
 
           {/* ========== MESSAGES CRUD ========== */}
           {tab === 'messages' && (

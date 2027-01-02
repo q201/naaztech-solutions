@@ -184,6 +184,8 @@ model DigitalProduct {
   categoryId        String?
   priceInr          Int      @default(0)
   compareAtPriceInr Int?
+  priceUsd          Int      @default(0)
+  compareAtPriceUsd Int?
   format            String   @default("PDF")
   fileSize          String?
   coverIcon         String   @default("📦")
@@ -210,6 +212,8 @@ model DigitalOrder {
   buyerName       String
   buyerEmail      String
   amountInr       Int      @default(0)
+  amountUsd       Int      @default(0)
+  currency        String   @default("INR")
   paymentProvider String   @default("manual")
   paymentId       String?
   status          String   @default("pending")
@@ -223,4 +227,31 @@ model DigitalOrder {
 
   @@index([productId])
   @@index([buyerEmail])
+}
+
+model TrendItem {
+  id           String   @id @default(cuid())
+  slug         String?  @unique
+  region       String   @default("US")
+  title        String
+  searchVolume String   @default("")
+  category     String   @default("General")
+  startedAt    String?
+  growth       String?
+  breakdown    String[]
+  summary      String?  @db.Text
+  takeaway     String?  @db.Text
+  content      String?  @db.Text
+  sourceName   String?
+  sourceUrl    String?
+  relatedLink  String?
+  relatedLabel String?
+  hookIdea     String?
+  snapshotDate String   @default("2027-01-02")
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([region, snapshotDate])
+  @@index([category])
 }

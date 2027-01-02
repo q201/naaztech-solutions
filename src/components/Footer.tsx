@@ -71,6 +71,9 @@ export function Footer() {
               <Link href="/blogs" className="footer-link">
                 Blogs
               </Link>
+              <Link href="/trends" className="footer-link">
+                Trends Hub
+              </Link>
               <Link href="/contact" className="footer-link">
                 Contact
               </Link>
@@ -89,22 +92,25 @@ export function Footer() {
               <Link href="/profile" className="footer-link">
                 My Profile
               </Link>
-              <a href="#" className="footer-link">
+              <Link href="/privacy-policy" className="footer-link">
                 Privacy Policy
-              </a>
+              </Link>
+              <Link href="/terms-of-service" className="footer-link">
+                Terms of Service
+              </Link>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copy">© 2026 NaazTech Solutions. All rights reserved.</p>
+          <p className="footer-copy">© 2027 NaazTech Solutions. All rights reserved.</p>
           <div className="footer-bottom-links">
-            <a href="#" className="footer-link">
+            <Link href="/privacy-policy" className="footer-link">
               Privacy
-            </a>
-            <a href="#" className="footer-link">
+            </Link>
+            <Link href="/terms-of-service" className="footer-link">
               Terms
-            </a>
+            </Link>
             <Link href="/sitemap.xml" className="footer-link">
               Sitemap
             </Link>

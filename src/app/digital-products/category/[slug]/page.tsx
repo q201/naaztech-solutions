@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
+import { detectCountryCode } from '@/lib/geo';
 import { DigitalProductsCatalog } from '@/components/DigitalProductsCatalog';
 
 export const dynamic = 'force-dynamic';
@@ -36,6 +38,7 @@ export default async function DigitalProductCategoryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const initialCountry = detectCountryCode(await headers());
   const where = { published: true, categoryRel: { slug } };
   const [categories, totalProducts, products] = await Promise.all([
     prisma.digitalProductCategory.findMany({
@@ -115,6 +118,8 @@ export default async function DigitalProductCategoryPage({
             tagline: p.tagline,
             priceInr: p.priceInr,
             compareAtPriceInr: p.compareAtPriceInr,
+            priceUsd: p.priceUsd,
+            compareAtPriceUsd: p.compareAtPriceUsd,
             format: p.format,
             fileSize: p.fileSize,
             coverIcon: p.coverIcon,
@@ -125,6 +130,7 @@ export default async function DigitalProductCategoryPage({
           }))}
           initialCategory={slug}
           initialTotal={totalProducts}
+          initialCountry={initialCountry}
         />
       </div>
     </section>

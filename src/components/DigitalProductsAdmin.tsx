@@ -22,6 +22,8 @@ export interface AdminDigitalProduct {
   categoryId: string | null;
   priceInr: number;
   compareAtPriceInr: number | null;
+  priceUsd?: number;
+  compareAtPriceUsd?: number | null;
   format: string;
   fileSize: string | null;
   coverIcon: string;
@@ -55,6 +57,8 @@ const emptyProductForm = {
   categoryId: '',
   priceInr: '499',
   compareAtPriceInr: '',
+  priceUsd: '19',
+  compareAtPriceUsd: '',
   format: 'PDF',
   fileSize: '',
   coverIcon: '📦',
@@ -114,6 +118,10 @@ export function DigitalProductsAdminPanel({
         compareAtPriceInr: productForm.compareAtPriceInr.trim()
           ? Math.max(0, parseInt(productForm.compareAtPriceInr, 10) || 0)
           : null,
+        priceUsd: Math.max(0, parseInt(productForm.priceUsd, 10) || 0),
+        compareAtPriceUsd: productForm.compareAtPriceUsd.trim()
+          ? Math.max(0, parseInt(productForm.compareAtPriceUsd, 10) || 0)
+          : null,
         format: productForm.format.trim() || 'PDF',
         fileSize: productForm.fileSize.trim() || null,
         coverIcon: productForm.coverIcon.trim() || '📦',
@@ -165,6 +173,11 @@ export function DigitalProductsAdminPanel({
       categoryId: p.categoryId || '',
       priceInr: String(p.priceInr),
       compareAtPriceInr: p.compareAtPriceInr !== null ? String(p.compareAtPriceInr) : '',
+      priceUsd: String(p.priceUsd ?? 0),
+      compareAtPriceUsd:
+        p.compareAtPriceUsd !== null && p.compareAtPriceUsd !== undefined
+          ? String(p.compareAtPriceUsd)
+          : '',
       format: p.format,
       fileSize: p.fileSize || '',
       coverIcon: p.coverIcon,
@@ -579,7 +592,26 @@ export function DigitalProductsAdminPanel({
                   onChange={(e) =>
                     setProductForm({ ...productForm, compareAtPriceInr: e.target.value })
                   }
-                  placeholder="1299"
+                  placeholder="Compare INR (1299)"
+                />
+                <input
+                  className="form-input"
+                  type="number"
+                  min="0"
+                  required
+                  value={productForm.priceUsd}
+                  onChange={(e) => setProductForm({ ...productForm, priceUsd: e.target.value })}
+                  placeholder="USD (19)"
+                />
+                <input
+                  className="form-input"
+                  type="number"
+                  min="0"
+                  value={productForm.compareAtPriceUsd}
+                  onChange={(e) =>
+                    setProductForm({ ...productForm, compareAtPriceUsd: e.target.value })
+                  }
+                  placeholder="Compare USD (39)"
                 />
               </div>
             </div>
@@ -718,6 +750,11 @@ export function DigitalProductsAdminPanel({
                   <td>{p.categoryRel ? `${p.categoryRel.icon} ${p.categoryRel.name}` : '—'}</td>
                   <td>
                     <strong>{p.priceInr === 0 ? 'Free' : `₹${p.priceInr}`}</strong>
+                    {(p.priceUsd ?? 0) > 0 && (
+                      <div style={{ fontSize: '0.75rem', opacity: 0.75 }}>
+                        ${p.priceUsd} USD
+                      </div>
+                    )}
                   </td>
                   <td>
                     <span className={`admin-pill ${p.published ? 'admin-pill-green' : 'admin-pill-amber'}`}>

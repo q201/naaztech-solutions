@@ -169,9 +169,6 @@ export function ProfileClient({ initialProfile }: { initialProfile: ProfileData 
                   }}
                 >
                   <span className="badge badge-saas">{profile.role}</span>
-                  <span className="badge badge-accent" style={{ textTransform: 'capitalize' }}>
-                    {profile.plan} Plan
-                  </span>
                   {profile.providers.includes('google') && (
                     <span className="badge badge-ecommerce">Google Linked</span>
                   )}
@@ -202,9 +199,6 @@ export function ProfileClient({ initialProfile }: { initialProfile: ProfileData 
                     marginBottom: 20,
                   }}
                 >
-                  <div>
-                    <strong>Status:</strong> {profile.status}
-                  </div>
                   <div>
                     <strong>Company:</strong> {profile.company || 'Not set'}
                   </div>

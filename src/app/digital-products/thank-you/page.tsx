@@ -28,6 +28,10 @@ export default async function DigitalProductThankYouPage({
           .catch(() => null)
       : null;
 
+  const isPaid = Boolean(
+    order && (order.status === 'paid' || order.status === 'fulfilled' || order.amountInr === 0)
+  );
+
   return (
     <section
       className="section"
@@ -47,6 +51,44 @@ export default async function DigitalProductThankYouPage({
             <Link href="/digital-products" className="btn btn-primary">
               Back to Digital Products
             </Link>
+          </div>
+        ) : !isPaid ? (
+          <div className="contact-form-card" style={{ textAlign: 'center', padding: '42px 32px' }}>
+            <div
+              style={{
+                width: 68,
+                height: 68,
+                borderRadius: '999px',
+                background: '#fef3c7',
+                color: '#b45309',
+                fontSize: '2rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: 16,
+              }}
+            >
+              ⏳
+            </div>
+            <div className="section-eyebrow" style={{ color: '#b45309', marginBottom: 6 }}>
+              Payment Pending
+            </div>
+            <h1 className="display-md" style={{ marginBottom: 10 }}>
+              Waiting for Confirmation
+            </h1>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '1rem', marginBottom: 24 }}>
+              Your order <code>{order.id}</code> for <strong>{order.product.title}</strong> is
+              currently awaiting payment verification. Once confirmed, your download link will be
+              unlocked here and emailed to <strong>{order.buyerEmail}</strong>.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <Link href="/digital-products" className="btn btn-primary">
+                Back to Digital Products
+              </Link>
+              <Link href="/profile" className="btn btn-secondary">
+                Check My Orders
+              </Link>
+            </div>
           </div>
         ) : (
           <div className="contact-form-card" style={{ textAlign: 'center', padding: '42px 32px' }}>
@@ -124,7 +166,13 @@ export default async function DigitalProductThankYouPage({
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <span style={{ color: 'var(--color-text-muted)' }}>Amount Paid</span>
-                <strong>{order.amountInr === 0 ? 'Free' : `₹${order.amountInr}`}</strong>
+                <strong>
+                  {order.amountInr === 0 && order.amountUsd === 0
+                    ? 'Free'
+                    : order.currency === 'USD' && order.amountUsd > 0
+                    ? `$${order.amountUsd} USD`
+                    : `₹${order.amountInr}`}
+                </strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <span style={{ color: 'var(--color-text-muted)' }}>Downloads Used</span>
@@ -148,6 +196,21 @@ export default async function DigitalProductThankYouPage({
                 Browse More
               </Link>
             </div>
+
+            <p
+              style={{
+                marginTop: 20,
+                fontSize: '0.82rem',
+                color: 'var(--color-text-muted)',
+              }}
+            >
+              Bought as a guest? Sign in anytime using <strong>{order.buyerEmail}</strong> to view
+              your full download history in{' '}
+              <Link href="/profile" style={{ color: 'var(--color-accent)' }}>
+                My Downloads
+              </Link>
+              .
+            </p>
           </div>
         )}
       </div>

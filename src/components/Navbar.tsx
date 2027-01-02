@@ -65,6 +65,13 @@ export function Navbar() {
           >
             Blogs
           </Link>
+          <Link
+            href="/trends"
+            className={`nav-link${isActive('/trends') ? ' active' : ''}`}
+            id="nav-trends"
+          >
+            Trends
+          </Link>
           <Link href="/about" className={`nav-link${isActive('/about') ? ' active' : ''}`} id="nav-about">
             About
           </Link>
@@ -130,6 +137,9 @@ export function Navbar() {
         </Link>
         <Link href="/blogs" className={`nav-link${isActive('/blogs') ? ' active' : ''}`}>
           Blogs
+        </Link>
+        <Link href="/trends" className={`nav-link${isActive('/trends') ? ' active' : ''}`}>
+          Trends
         </Link>
         <Link href="/about" className={`nav-link${isActive('/about') ? ' active' : ''}`}>
           About

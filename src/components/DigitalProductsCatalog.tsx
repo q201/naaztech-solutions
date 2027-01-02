@@ -19,6 +19,8 @@ export interface StoreProduct {
   tagline: string;
   priceInr: number;
   compareAtPriceInr: number | null;
+  priceUsd?: number;
+  compareAtPriceUsd?: number | null;
   format: string;
   fileSize: string | null;
   coverIcon: string;
@@ -33,17 +35,22 @@ export function DigitalProductsCatalog({
   products,
   initialCategory = 'all',
   initialTotal,
+  initialCountry = 'IN',
 }: {
   categories: StoreCategory[];
   products: StoreProduct[];
   initialCategory?: string;
   initialTotal?: number;
+  initialCountry?: string;
 }) {
   const PAGE_SIZE = 6;
   const [items, setItems] = useState<StoreProduct[]>(products);
   const [total, setTotal] = useState<number>(initialTotal ?? products.length);
   const [page, setPage] = useState<number>(1);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [currency, setCurrency] = useState<'INR' | 'USD'>(
+    initialCountry.trim().toUpperCase() === 'IN' ? 'INR' : 'USD'
+  );
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -183,6 +190,46 @@ export function DigitalProductsCatalog({
           <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', margin: 0 }}>
             Showing {items.length} of {total}
           </p>
+          <div
+            style={{
+              display: 'inline-flex',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-sm)',
+              overflow: 'hidden',
+            }}
+            aria-label="Select currency"
+          >
+            <button
+              type="button"
+              onClick={() => setCurrency('INR')}
+              style={{
+                padding: '6px 10px',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                border: 'none',
+                cursor: 'pointer',
+                background: currency === 'INR' ? 'var(--color-accent)' : 'transparent',
+                color: currency === 'INR' ? '#fff' : 'var(--color-text-secondary)',
+              }}
+            >
+              🇮🇳 ₹ INR
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrency('USD')}
+              style={{
+                padding: '6px 10px',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                border: 'none',
+                cursor: 'pointer',
+                background: currency === 'USD' ? 'var(--color-accent)' : 'transparent',
+                color: currency === 'USD' ? '#fff' : 'var(--color-text-secondary)',
+              }}
+            >
+              🌍 $ USD
+            </button>
+          </div>
         </form>
       </div>
 
@@ -220,9 +267,15 @@ export function DigitalProductsCatalog({
         <>
         <div className="grid-3" style={{ gap: 24, opacity: loading && items.length === 0 ? 0.6 : 1 }}>
           {items.map((p) => {
+            const isInr = currency === 'INR';
+            const displayAmount = isInr
+              ? p.priceInr
+              : p.priceUsd ?? Math.max(1, Math.round(p.priceInr / 80));
+            const displayCompare = isInr ? p.compareAtPriceInr : p.compareAtPriceUsd ?? null;
+            const sym = isInr ? '₹' : '$';
             const discountPct =
-              p.compareAtPriceInr && p.compareAtPriceInr > p.priceInr
-                ? Math.round(((p.compareAtPriceInr - p.priceInr) / p.compareAtPriceInr) * 100)
+              displayCompare && displayCompare > displayAmount
+                ? Math.round(((displayCompare - displayAmount) / displayCompare) * 100)
                 : 0;
 
             return (
@@ -330,9 +383,9 @@ export function DigitalProductsCatalog({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
                       <strong style={{ fontSize: '1.25rem', color: 'var(--color-text)' }}>
-                        {p.priceInr === 0 ? 'Free' : `₹${p.priceInr}`}
+                        {displayAmount === 0 ? 'Free' : `${sym}${displayAmount}`}
                       </strong>
-                      {p.compareAtPriceInr && p.compareAtPriceInr > p.priceInr && (
+                      {displayCompare && displayCompare > displayAmount && (
                         <span
                           style={{
                             fontSize: '0.82rem',
@@ -340,7 +393,8 @@ export function DigitalProductsCatalog({
                             textDecoration: 'line-through',
                           }}
                         >
-                          ₹{p.compareAtPriceInr}
+                          {sym}
+                          {displayCompare}
                         </span>
                       )}
                     </div>
